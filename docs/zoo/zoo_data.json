@@ -10899,6 +10899,324 @@ false
 }
 },
 {
+"name": "gb128-2611.37930",
+"family": "generalized-bicycle",
+"source": "arXiv:2611.37930 Thm. 1, Table I (Family II)",
+"n": 128,
+"k": 8,
+"d": 4,
+"d_ub": false,
+"rank_MZ": 128,
+"rank_MX": 128,
+"dim_AZ": 0,
+"dim_AX": 0,
+"structure": {
+"self_dual": false,
+"c_x_subset_c_z": false,
+"c_z_subset_c_x": false,
+"all_ones_in_A_Z": false,
+"all_ones_in_A_X": false,
+"dim_A_Z_intersect_A_X": 0,
+"logically_trivial_dimension_A_Z": 0,
+"logically_trivial_dimension_A_X": 0,
+"logically_nontrivial_rank_A_Z": 0,
+"logically_nontrivial_rank_A_X": 0
+},
+"order": 1,
+"is_full": false,
+"certified": true,
+"seconds": 0.07,
+"generators": [],
+"checks_weight_X": [
+6
+],
+"checks_weight_Z": [
+6
+],
+"fold": {
+"candidates_tested": 1,
+"certified_dualities": 1,
+"nontrivial_fold_generators": 3,
+"combined_group": {
+"computed": true,
+"exact": true,
+"order": 6,
+"lower_bound": 6
+},
+"all_certified": true,
+"analyses": [
+{
+"pairs": 64,
+"fixed_points": 0,
+"is_zx_duality": true,
+"dim_S_MZ": 1,
+"dim_S_MX": 1,
+"logically_trivial_Z": 0,
+"logically_trivial_X": 0,
+"nontrivial_generator_count": 3,
+"fold_hadamard_nontrivial": true,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 6,
+"lower_bound": 6
+},
+"target_symplectic_order": 59980383884075203672726385914533642240000,
+"target_symplectic_order_digits": 41,
+"certified": true,
+"label": "BLISS-discovered duality",
+"seconds": 0.16
+}
+]
+},
+"automorphisms": {
+"generator_count": 2,
+"qubit_group_order": 128,
+"nontrivial_logical_generators": 2,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 8,
+"lower_bound": 8
+},
+"duality_exists": true,
+"duality_decided": true,
+"tanner_connected": true,
+"certified": true
+},
+"hierarchy": {
+"Z": {
+"family": "Z",
+"level": 3,
+"kernel_generators": 68,
+"constraint_count": 188,
+"nontrivial_generators": 68,
+"has_t_level_gate": false,
+"has_clifford_level_gate": false,
+"max_level": 1,
+"levels_complete": true,
+"certified": true
+},
+"X": {
+"family": "X",
+"level": 3,
+"kernel_generators": 68,
+"constraint_count": 188,
+"nontrivial_generators": 62,
+"has_t_level_gate": false,
+"has_clifford_level_gate": false,
+"max_level": 1,
+"levels_complete": true,
+"certified": true
+}
+},
+"hierarchy4": null,
+"monomial": {
+"row_set_complete": false,
+"generator_count": 3,
+"monomial_group_order": 256,
+"permutation_image_order": 256,
+"nontrivial_logical_generators": 3,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 16,
+"lower_bound": 16
+},
+"certified": true,
+"seconds": 0.02
+},
+"two_local": {
+"status": "exact",
+"sound": true,
+"complete": true,
+"algebra_dimension": 4,
+"enumeration_complete": true,
+"physical_group_order": 6,
+"nontrivial_logical_generators": 5,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 6,
+"lower_bound": 6,
+"status": "exact"
+},
+"certified": true,
+"seconds": 15.21
+},
+"one_block": {
+"generator_count": 14,
+"involutions_used": 4,
+"strict_dim": 0,
+"logical_order": 6144,
+"logical_order_exact": true,
+"sp_target": 59980383884075203672726385914533642240000,
+"is_full": null,
+"certification": "exact-order",
+"detail": "Schreier-Sims exact order over all generators (sparse set); short of |Sp(16,2)| for the layers found \u2014 a lower bound on the code's one-block group, not a negative verdict",
+"seconds": 12.416
+}
+},
+{
+"name": "gb294-2611.37930",
+"family": "generalized-bicycle",
+"source": "arXiv:2611.37930 Thm. 1, Table I (Family III)",
+"n": 294,
+"k": 6,
+"d": 7,
+"d_ub": false,
+"rank_MZ": 294,
+"rank_MX": 294,
+"dim_AZ": 0,
+"dim_AX": 0,
+"structure": {
+"self_dual": false,
+"c_x_subset_c_z": false,
+"c_z_subset_c_x": false,
+"all_ones_in_A_Z": false,
+"all_ones_in_A_X": false,
+"dim_A_Z_intersect_A_X": 0,
+"logically_trivial_dimension_A_Z": 0,
+"logically_trivial_dimension_A_X": 0,
+"logically_nontrivial_rank_A_Z": 0,
+"logically_nontrivial_rank_A_X": 0
+},
+"order": 1,
+"is_full": false,
+"certified": true,
+"seconds": 0.52,
+"generators": [],
+"checks_weight_X": [
+6
+],
+"checks_weight_Z": [
+6
+],
+"fold": {
+"candidates_tested": 1,
+"certified_dualities": 1,
+"nontrivial_fold_generators": 3,
+"combined_group": {
+"computed": true,
+"exact": true,
+"order": 6,
+"lower_bound": 6
+},
+"all_certified": true,
+"analyses": [
+{
+"pairs": 147,
+"fixed_points": 0,
+"is_zx_duality": true,
+"dim_S_MZ": 1,
+"dim_S_MX": 1,
+"logically_trivial_Z": 0,
+"logically_trivial_X": 0,
+"nontrivial_generator_count": 3,
+"fold_hadamard_nontrivial": true,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 6,
+"lower_bound": 6
+},
+"target_symplectic_order": 208114637736580743168000,
+"target_symplectic_order_digits": 24,
+"certified": true,
+"label": "BLISS-discovered duality",
+"seconds": 0.36
+}
+]
+},
+"automorphisms": {
+"generator_count": 2,
+"qubit_group_order": 294,
+"nontrivial_logical_generators": 2,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 6,
+"lower_bound": 6
+},
+"duality_exists": true,
+"duality_decided": true,
+"tanner_connected": true,
+"certified": true
+},
+"hierarchy": {
+"Z": {
+"family": "Z",
+"level": 3,
+"kernel_generators": 150,
+"constraint_count": 438,
+"nontrivial_generators": 150,
+"has_t_level_gate": false,
+"has_clifford_level_gate": false,
+"max_level": 1,
+"levels_complete": true,
+"certified": true
+},
+"X": {
+"family": "X",
+"level": 3,
+"kernel_generators": 150,
+"constraint_count": 438,
+"nontrivial_generators": 150,
+"has_t_level_gate": false,
+"has_clifford_level_gate": false,
+"max_level": 1,
+"levels_complete": true,
+"certified": true
+}
+},
+"hierarchy4": null,
+"monomial": {
+"row_set_complete": false,
+"generator_count": 3,
+"monomial_group_order": 588,
+"permutation_image_order": 588,
+"nontrivial_logical_generators": 3,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 12,
+"lower_bound": 12
+},
+"certified": true,
+"seconds": 0.1
+},
+"two_local": {
+"status": "exact",
+"sound": true,
+"complete": true,
+"algebra_dimension": 4,
+"enumeration_complete": true,
+"physical_group_order": 6,
+"nontrivial_logical_generators": 5,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 6,
+"lower_bound": 6,
+"status": "exact"
+},
+"certified": true,
+"seconds": 173.13
+},
+"one_block": {
+"generator_count": 11,
+"involutions_used": 3,
+"strict_dim": 0,
+"logical_order": 720,
+"logical_order_exact": true,
+"sp_target": 208114637736580743168000,
+"is_full": null,
+"certification": "exact-order",
+"detail": "Schreier-Sims exact order over all generators; short of |Sp(12,2)| for the layers found \u2014 a lower bound on the code's one-block group, not a negative verdict",
+"seconds": 39.335
+}
+},
+{
 "name": "bb288-2608.08996",
 "family": "bivariate-bicycle",
 "source": "arXiv:2608.08996 Table 1",
@@ -18736,6 +19054,150 @@ false
 "certification": "lower-bound",
 "detail": "closure truncated at cap 71428; order >= 71429 \u2014 a partial-enumeration floor, so it can sit BELOW an order another column certifies exactly (the fold group is a subgroup of this one): read it as 'at least', never as a measurement of the group; recognition inconclusive: no transvection found among generator products",
 "seconds": 3.4
+}
+},
+{
+"name": "hgp900-2611.35502",
+"family": "hypergraph-product",
+"source": "arXiv:2611.35502 Sec. 6.1, App. E.1",
+"n": 900,
+"k": 36,
+"d": 6,
+"d_ub": false,
+"rank_MZ": 900,
+"rank_MX": 900,
+"dim_AZ": 0,
+"dim_AX": 0,
+"structure": {
+"self_dual": false,
+"c_x_subset_c_z": false,
+"c_z_subset_c_x": false,
+"all_ones_in_A_Z": false,
+"all_ones_in_A_X": false,
+"dim_A_Z_intersect_A_X": 0,
+"logically_trivial_dimension_A_Z": 0,
+"logically_trivial_dimension_A_X": 0,
+"logically_nontrivial_rank_A_Z": 0,
+"logically_nontrivial_rank_A_X": 0
+},
+"order": 1,
+"is_full": false,
+"certified": true,
+"seconds": 1.47,
+"generators": [],
+"checks_weight_X": [
+7
+],
+"checks_weight_Z": [
+7
+],
+"fold": {
+"candidates_tested": 1,
+"certified_dualities": 1,
+"nontrivial_fold_generators": 3,
+"combined_group": {
+"computed": true,
+"exact": true,
+"order": 6,
+"lower_bound": 6
+},
+"all_certified": true,
+"analyses": [
+{
+"pairs": 429,
+"fixed_points": 42,
+"is_zx_duality": true,
+"dim_S_MZ": 1,
+"dim_S_MX": 1,
+"logically_trivial_Z": 0,
+"logically_trivial_X": 0,
+"nontrivial_generator_count": 3,
+"fold_hadamard_nontrivial": true,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 6,
+"lower_bound": 6
+},
+"target_symplectic_order": null,
+"target_symplectic_order_digits": 791,
+"certified": true,
+"label": "BLISS-discovered duality",
+"seconds": 2.22
+}
+]
+},
+"automorphisms": {
+"generator_count": 14,
+"qubit_group_order": 82944,
+"nontrivial_logical_generators": 11,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 5184,
+"lower_bound": 5184
+},
+"duality_exists": true,
+"duality_decided": true,
+"tanner_connected": true,
+"certified": true
+},
+"hierarchy": {
+"Z": {
+"family": "Z",
+"level": 3,
+"kernel_generators": 468,
+"constraint_count": 1332,
+"nontrivial_generators": 158,
+"has_t_level_gate": false,
+"has_clifford_level_gate": false,
+"max_level": 1,
+"levels_complete": true,
+"certified": true
+},
+"X": {
+"family": "X",
+"level": 3,
+"kernel_generators": 468,
+"constraint_count": 1332,
+"nontrivial_generators": 158,
+"has_t_level_gate": false,
+"has_clifford_level_gate": false,
+"max_level": 1,
+"levels_complete": true,
+"certified": true
+}
+},
+"hierarchy4": null,
+"monomial": {
+"row_set_complete": false,
+"generator_count": 13,
+"monomial_group_order": 165888,
+"permutation_image_order": 165888,
+"nontrivial_logical_generators": 11,
+"logical_group": {
+"computed": true,
+"exact": true,
+"order": 10368,
+"lower_bound": 10368
+},
+"certified": true,
+"seconds": 9.5
+},
+"two_local": {
+"skipped": "n > 400"
+},
+"one_block": {
+"generator_count": 13,
+"involutions_used": 1,
+"strict_dim": 0,
+"logical_order": null,
+"logical_order_exact": false,
+"sp_target": 88055447129748213099772773138986247571255042612072591674225283308028684371120843328012160052393152527232914014288489818688809961936816670640083409439382433171031243906547760371818869073538416126076656782695792682453482806912643430535775039142420588510522358113551513811666116187287324377802034479488864420323400940604907630584384722731975858354648334415461784223587007406274343722056702999013519051565035640715216081796349147473651840479245483695654253901532871494454113952288727044052531881069342514232455091429630737092047517685965106058714054953066900424219349387329299169409559363267460270558762270126564878116036572334698547529778107107730613024527066352193202984895478814351821651183238272958917221207575904540573250955207812277015748415513176772283677218766323712000000000000000000000,
+"is_full": null,
+"certification": "lower-bound",
+"detail": "time budget exhausted before certification; time budget hit during collection after 11 involutions",
+"seconds": 26.972
 }
 },
 {

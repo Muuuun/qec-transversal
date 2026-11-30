@@ -1155,3 +1155,105 @@ def test_mixed_boundary_color_code_reproduces_published_parameters() -> None:
 
     assert distance(h_z, h_x) == 4  # X-type logicals
     assert distance(h_x, h_z) == 4  # Z-type logicals
+
+
+def test_weight_six_generalized_bicycle_codes_reproduce_published_parameters() -> None:
+    from itertools import combinations
+
+    # arXiv:2611.37930 Thm. 1 with beta = l - 1 and m = t^2: a = 1 + z^l,
+    # b = (1 + z^(l-1))(1 + z^(tl)) over Z_{l t^2} is a
+    # [[2 l t^2, 2l, min(3l - 2, t)]] code with weight-6 checks.  Rows of
+    # Table I: Family I (l = s + 1, t = s), II (l = t = s), III (l = s,
+    # t = 3s - 2), with the instances Sec. IV-G names.
+    def build(l: int, t: int) -> tuple[np.ndarray, np.ndarray]:
+        return generalized_bicycle(l * t * t, [0, l], [0, l - 1, t * l, t * l + l - 1])
+
+    published = [
+        (3, 2, 24, 6), (4, 3, 72, 8),  # Family I, s = 2, 3
+        (2, 2, 16, 4), (3, 3, 54, 6), (4, 4, 128, 8),  # Family II, s = 2, 3, 4
+        (2, 4, 64, 4), (3, 7, 294, 6),  # Family III, s = 2, 3
+    ]
+    for l, t, n, k in published:
+        h_x, h_z = build(l, t)
+        size = l * t * t
+        assert not ((h_x.astype(np.int64) @ h_z.T.astype(np.int64)) % 2).any()
+        assert set(h_x.sum(axis=1)) == set(h_z.sum(axis=1)) == {6}
+        assert set(h_x[:, :size].sum(axis=0)) == {2} and set(h_x[:, size:].sum(axis=0)) == {4}
+        assert set(h_z[:, :size].sum(axis=0)) == {4} and set(h_z[:, size:].sum(axis=0)) == {2}
+        code = CSSCode(h_x, h_z)
+        assert (code.n, code.k) == (n, k) == (2 * size, 2 * l)
+
+    for name, (l, t) in [("gb128-2611.37930", (4, 4)), ("gb294-2611.37930", (3, 7))]:
+        h_x, h_z = build(l, t)
+        built = REGISTRY[name].build()
+        assert (h_x == built[0]).all() and (h_z == built[1]).all()
+        assert REGISTRY[name].d == min(3 * l - 2, t)
+
+    # Exact distance min(3l - 2, t) on the two smallest Family II members.
+    def distance(checks: np.ndarray, stabilizers: np.ndarray, upto: int) -> int:
+        n = checks.shape[1]
+        columns = [int("".join(map(str, checks[:, j])), 2) for j in range(n)]
+        r = rank(stabilizers)
+        for w in range(1, upto + 1):
+            for s in combinations(range(n), w):
+                syndrome = 0
+                for j in s:
+                    syndrome ^= columns[j]
+                if syndrome:
+                    continue
+                v = np.zeros(n, np.uint8)
+                v[list(s)] = 1
+                if rank(np.vstack([stabilizers, v])) > r:
+                    return w
+        raise AssertionError("no logical operator")
+
+    for l, t in [(2, 2), (3, 3)]:
+        h_x, h_z = build(l, t)
+        assert distance(h_z, h_x, t) == t  # X-type logicals
+        assert distance(h_x, h_z, t) == t  # Z-type logicals
+
+
+def test_affine_plane_lift_hypergraph_product_reproduces_published_parameters() -> None:
+    from itertools import combinations
+
+    from qec_transversal.codes import affine_plane_lift_seed
+    from qec_transversal.utils.gf2 import nullspace
+
+    # arXiv:2611.35502 App. E.1: the 9 x 12 point-line incidence matrix of
+    # AG(2,3) and its connected two-sheet lift give the [[225,9,6]] and
+    # [[900,36,6]] hypergraph products.
+    plane = affine_plane_lift_seed()
+    meet = plane.astype(np.int64) @ plane.T.astype(np.int64)
+    assert (meet == 1 + 3 * np.eye(9, dtype=np.int64)).all()  # two points, one line
+
+    for sheets, n, k in [(1, 225, 9), (2, 900, 36)]:
+        seed = affine_plane_lift_seed(sheets)
+        assert seed.shape == (9 * sheets, 12 * sheets)
+        assert set(seed.sum(axis=1)) == {4} and set(seed.sum(axis=0)) == {3}
+        assert rank(seed) == 9 * sheets
+        # The first six columns sum to zero; deleting column 6 of every sheet
+        # leaves rank nine per sheet.
+        assert not (seed[:, :6].sum(axis=1) % 2).any()
+        keep = [c for c in range(12 * sheets) if c % 12 != 6]
+        assert rank(seed[:, keep]) == 9 * sheets
+        # Connected Tanner graph.
+        adjacency = (seed.astype(np.int64) @ seed.T.astype(np.int64)) > 0
+        reach = np.linalg.matrix_power(adjacency.astype(np.int64), 9 * sheets) > 0
+        assert reach.all()
+        # The classical kernel has minimum weight six.
+        kernel = np.asarray(nullspace(seed), dtype=np.uint8)
+        assert len(kernel) == 3 * sheets
+        weights = [
+            int(np.bitwise_xor.reduce(kernel[list(c)], axis=0).sum())
+            for r in range(1, len(kernel) + 1)
+            for c in combinations(range(len(kernel)), r)
+        ]
+        assert min(weights) == 6
+        h_x, h_z = hypergraph_product(seed, seed)
+        assert not ((h_x.astype(np.int64) @ h_z.T.astype(np.int64)) % 2).any()
+        assert set(h_x.sum(axis=1)) == set(h_z.sum(axis=1)) == {7}
+        code = CSSCode(h_x, h_z)
+        assert (code.n, code.k) == (n, k)
+
+    built = REGISTRY["hgp900-2611.35502"].build()
+    assert (h_x == built[0]).all() and (h_z == built[1]).all()

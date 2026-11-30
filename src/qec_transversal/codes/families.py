@@ -400,6 +400,33 @@ def hamming_7_4() -> BinaryMatrix:
     )
 
 
+def affine_plane_lift_seed(sheets: int = 1) -> BinaryMatrix:
+    """Point-line incidence matrix of the affine plane ``AG(2, 3)``, lifted.
+
+    Rows are the nine points ``3x + y``; columns are the twelve lines,
+    ``3s + b`` for ``y = sx + b`` and ``9 + x`` for the vertical lines: a
+    ``9 x 12`` matrix of rank 9 with row weight 4 and column weight 3.  For
+    ``sheets = t > 1`` take ``t`` copies and move the incidence of point 0 and
+    line 6 in each sheet to point 0 of the next sheet, cyclically
+    (arXiv:2611.35502, App. E.1).  The ``9t x 12t`` lift is connected and
+    keeps the row and column weights.
+    """
+
+    if sheets < 1:
+        raise ValueError("sheets must be positive")
+    base = np.zeros((9, 12), dtype=np.uint8)
+    for x in range(3):
+        for y in range(3):
+            for s in range(3):
+                base[3 * x + y, 3 * s + (y - s * x) % 3] = 1
+            base[3 * x + y, 9 + x] = 1
+    lift = np.kron(np.eye(sheets, dtype=np.uint8), base)
+    for i in range(sheets):
+        lift[9 * i, 12 * i + 6] ^= 1
+        lift[9 * ((i + 1) % sheets), 12 * i + 6] ^= 1
+    return lift
+
+
 def steane_code() -> tuple[BinaryMatrix, BinaryMatrix]:
     """The ``[[7, 1, 3]]`` Steane code."""
 
@@ -2012,6 +2039,7 @@ def quasi_dyadic(
 
 
 __all__ = [
+    "affine_plane_lift_seed",
     "apm_kasai",
     "bipartite_grid",
     "bivariate_bicycle",

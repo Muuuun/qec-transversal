@@ -15,6 +15,7 @@ import numpy as np
 
 from ..utils.gf2 import BinaryMatrix
 from .families import (
+    affine_plane_lift_seed,
     apm_kasai,
     bipartite_grid,
     bivariate_bicycle,
@@ -333,6 +334,16 @@ REGISTRY: dict[str, NamedCode] = {
         NamedCode("gb50-2508.09082", "generalized-bicycle", lambda: generalized_bicycle(25, [0, 1], [0, 7]), 50, 2, 7, source="arXiv:2508.09082 Table I, Thm. IV.2"),
         NamedCode("gb64-2508.09082", "generalized-bicycle", lambda: generalized_bicycle(32, [0, 1], [0, 9]), 64, 2, 8, source="arXiv:2508.09082 Table I, Thm. V.2"),
         NamedCode("gb56-2508.09082", "generalized-bicycle", lambda: generalized_bicycle(28, [0, 1], [0, 3, 14, 18]), 56, 2, 8, source="arXiv:2508.09082 Thm. VI.3"),
+        # Weight-6 generalized bicycle codes of arXiv:2611.37930, Thm. 1 with
+        # beta = l - 1 and m = t^2: a(z) = 1 + z^l and
+        # b(z) = (1 + z^(l-1))(1 + z^(tl)) over Z_{l t^2}, a
+        # [[2 l t^2, 2l, min(3l - 2, t)]] code whose k and d both grow as
+        # n^(1/3).  Table I, Family II (l = t = s, [[2s^3, 2s, s]]) at s = 4
+        # and Family III (l = s, t = 3s - 2, [[2s(3s-2)^2, 2s, 3s-2]]) at
+        # s = 3, two of the instances Sec. IV-G names.  Same H_X = [A | B],
+        # H_Z = [B^T | A^T] convention (Sec. II).  Distances exact (Thm. 1).
+        NamedCode("gb128-2611.37930", "generalized-bicycle", lambda: generalized_bicycle(64, [0, 4], [0, 3, 16, 19]), 128, 8, 4, source="arXiv:2611.37930 Thm. 1, Table I (Family II)"),
+        NamedCode("gb294-2611.37930", "generalized-bicycle", lambda: generalized_bicycle(147, [0, 3], [0, 2, 21, 23]), 294, 6, 7, source="arXiv:2611.37930 Thm. 1, Table I (Family III)"),
         # Multi-agent search bicycle codes, Qian-Li arXiv:2608.08996 (SI construction data).
         # Abelian coset-orbit balanced products: bb288 is the paper's [[288,16,18]] over
         # Z12 x Z48 with normal K = <y^12>, reduced (as the paper states) to its lifted
@@ -421,6 +432,12 @@ REGISTRY: dict[str, NamedCode] = {
         NamedCode("helix100-2609.03194", "csd-helix", lambda: helix_code("c4-helix"), 100, 2, 18, source="arXiv:2609.03194 App. B"),
         # Hypergraph and lifted products.
         NamedCode("hgp-hamming", "hypergraph-product", lambda: hypergraph_product(hamming_7_4(), hamming_7_4()), 58, 16, 3, source="arXiv:0903.0566"),
+        # Hypergraph product of the connected two-sheet lift of the AG(2,3)
+        # point-line incidence matrix with itself, arXiv:2611.35502 Sec. 6.1
+        # and App. E.1: an 18 x 24 seed of rank 18 whose kernel has minimum
+        # weight 6, hence d = 6.  The one-sheet [[225,9,6]] product already
+        # appears in earlier decoding studies (its Refs. [46, 47]).
+        NamedCode("hgp900-2611.35502", "hypergraph-product", lambda: hypergraph_product(affine_plane_lift_seed(2), affine_plane_lift_seed(2)), 900, 36, 6, source="arXiv:2611.35502 Sec. 6.1, App. E.1"),
         NamedCode("lacross65", "la-cross", lambda: la_cross(7, 3), 65, 9, 4, source="arXiv:2404.13010"),
         NamedCode("lacross400", "la-cross", lambda: la_cross(16, 4), 400, 16, 8, source="arXiv:2404.13010"),
         NamedCode("lifted-b1", "lifted-product", lifted_product_b1, 882, 24, 24, d_is_upper_bound=True, source="arXiv:1904.02703 B1"),
