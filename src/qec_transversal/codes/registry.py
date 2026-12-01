@@ -21,6 +21,7 @@ from .families import (
     bivariate_bicycle,
     cornucopia,
     coset_lifted_product,
+    cp3_18_facets,
     cpm_pair_partition,
     cpm_pair_partition_f4,
     depth_one_universal,
@@ -51,6 +52,7 @@ from .families import (
     quasi_dyadic,
     self_dual_bicycle,
     semidirect_cyclic_table,
+    simplicial_two_form,
     small_color_code,
     steane_code,
     subset_inclusion,
@@ -158,6 +160,23 @@ def _mitten(
         a = [[[index(w) for w in a0], [index(w) for w in a1]]]
         b = [[[star(w) for w in b0]], [[star(w) for w in b1]]]
         return coset_lifted_product(table, [0], a, b)
+
+    return build
+
+
+def _clustered_cyclic(
+    lift: int,
+    a: Sequence[Sequence[Sequence[int]]],
+    b: Sequence[Sequence[Sequence[int]]],
+) -> Callable[[], tuple[BinaryMatrix, BinaryMatrix]]:
+    # Lifted products of arXiv:2603.05398 over the cyclic group C_l: entries
+    # are exponent tuples (u, v) for x^u + x^v, () for zero.  Its Def. 1,
+    # H_X = (H_a (x) I | I (x) H_b), H_Z = (I (x) H_b^* | H_a^* (x) I), is
+    # coset_lifted_product over the trivial subgroup of C_l.
+    def build() -> tuple[BinaryMatrix, BinaryMatrix]:
+        table = metacyclic_table(lift, 1, 1)
+        as_lists = lambda seed: [[list(entry) for entry in row] for row in seed]  # noqa: E731
+        return coset_lifted_product(table, [0], as_lists(a), as_lists(b))
 
     return build
 
@@ -447,6 +466,21 @@ REGISTRY: dict[str, NamedCode] = {
         # C_15 of Sec. SII.1; distances as the paper states them.
         NamedCode("lp306-2609.39874", "lifted-product", lambda: lifted_product_monomial(9, [[0, 0, 0, 0, 0], [0, 5, 2, 6, 1], [0, 8, 4, 5, 2]]), 306, 52, 8, source="arXiv:2609.39874 Eq. (S36)"),
         NamedCode("lp300-2609.39874", "lifted-product", lambda: lifted_product_monomial(15, [[0, 0, 0, 0], [0, 1, 3, 7]]), 300, 66, 6, source="arXiv:2609.39874 Sec. SII.1"),
+        # Clustered-cyclic codes of arXiv:2603.05398 (Def. 1; seed pairs of the
+        # appendix "Representative CC codes"): lifted products over
+        # F_2[x]/(x^l + 1), l odd, of square seeds H_a, H_b whose nonzero
+        # entries are binomials x^u + x^v, with
+        # H_X = (H_a (x) I | I (x) H_b), H_Z = (I (x) H_b^* | H_a^* (x) I);
+        # n = 2 l n_a n_b, k = 2 n_a n_b, weight-8 checks.  Distances exact
+        # (the paper excludes every logical operator below d).
+        NamedCode("cc136-2603.05398", "lifted-product", _clustered_cyclic(17, [[(2, 15), (4, 13)], [(4, 13), (4, 8)]], [[(8, 9), (1, 16)], [(1, 16), (14, 15)]]), 136, 8, 15, source="arXiv:2603.05398 Table 1, App. 'Representative CC codes' (k = 8 seeds)"),
+        NamedCode("cc198-2603.05398", "lifted-product", _clustered_cyclic(11, [[(1, 10), (5, 6), ()], [(5, 6), (), (1, 10)], [(), (1, 10), (5, 6)]], [[(2, 9), (2, 9), ()], [(2, 9), (), (4, 7)], [(), (4, 7), (3, 8)]]), 198, 18, 10, source="arXiv:2603.05398 Table 1, App. 'Representative CC codes' (k = 18 seeds)"),
+        # 2-form homological code on the 18-vertex triangulation CP^3_18 of
+        # complex projective 3-space (Bagchi-Datta, arXiv:1012.3235, appendix),
+        # arXiv:2611.38233 Sec. V A: qubits on the 783 triangles,
+        # X checks on the 153 edges, Z checks on the 2110 tetrahedra;
+        # k = dim H_2(CP^3; F_2) = 1, d_Z = 4 and 91 <= d_X <= 149, so d = 4.
+        NamedCode("cp783-2611.38233", "simplicial-two-form", lambda: simplicial_two_form(cp3_18_facets()), 783, 1, 4, source="arXiv:2611.38233 Sec. V A; triangulation of arXiv:1012.3235, appendix"),
         # Coset lifted product codes of arXiv:2610.12782: protographs acting on
         # the cosets G/H of a non-normal subgroup.  Only the worked A_4 example
         # is printed in group elements (the tabulated codes are words in GAP

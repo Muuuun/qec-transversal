@@ -1257,3 +1257,95 @@ def test_affine_plane_lift_hypergraph_product_reproduces_published_parameters() 
 
     built = REGISTRY["hgp900-2611.35502"].build()
     assert (h_x == built[0]).all() and (h_z == built[1]).all()
+
+
+def test_clustered_cyclic_codes_reproduce_published_parameters() -> None:
+    from qec_transversal.codes import coset_lifted_product, metacyclic_table
+
+    # arXiv:2603.05398, Def. 1 and the appendix "Representative CC codes":
+    # lifted products over F_2[x]/(x^l + 1) of square seeds with binomial
+    # entries (u, v) = x^u + x^v; [[2 l n_a n_b, 2 n_a n_b]], weight-8 checks.
+    def build(lift, a, b):
+        as_lists = lambda seed: [[list(entry) for entry in row] for row in seed]  # noqa: E731
+        return coset_lifted_product(metacyclic_table(lift, 1, 1), [0], as_lists(a), as_lists(b))
+
+    published = [
+        (3, [[(0, 1), (0, 2)], [(0, 1), (0, 1)]], [[(0, 2), (0, 2)], [(0, 1), (0, 2)]], 24, 8),
+        (5, [[(1, 3), (1, 4)], [(1, 4), (1, 4)]], [[(0, 1), (3, 4)], [(0, 4), (0, 4)]], 40, 8),
+        (7, [[(1, 3), (2, 5)], [(0, 3), (0, 2)]], [[(2, 6), (4, 5)], [(0, 6), (0, 4)]], 56, 8),
+        (17, [[(2, 15), (4, 13)], [(4, 13), (4, 8)]], [[(8, 9), (1, 16)], [(1, 16), (14, 15)]], 136, 8),
+        (
+            3,
+            [[(), (1, 2), (0, 1)], [(1, 2), (), (1, 2)], [(0, 2), (1, 2), ()]],
+            [[(1, 2), (1, 2), ()], [(1, 2), (), (1, 2)], [(), (1, 2), (1, 2)]],
+            54,
+            18,
+        ),
+        (
+            11,
+            [[(1, 10), (5, 6), ()], [(5, 6), (), (1, 10)], [(), (1, 10), (5, 6)]],
+            [[(2, 9), (2, 9), ()], [(2, 9), (), (4, 7)], [(), (4, 7), (3, 8)]],
+            198,
+            18,
+        ),
+    ]
+    for lift, a, b, n, k in published:
+        h_x, h_z = build(lift, a, b)
+        assert not ((h_x.astype(np.int64) @ h_z.T.astype(np.int64)) % 2).any()
+        assert set(h_x.sum(axis=1)) == set(h_z.sum(axis=1)) == {8}
+        code = CSSCode(h_x, h_z)
+        assert (code.n, code.k) == (n, k) == (2 * lift * len(a) * len(b), 2 * len(a) * len(b))
+        # Clustered basis: the all-ones vector of every length-l cluster
+        # commutes with all checks of both types.
+        for cluster in range(n // lift):
+            assert not (h_x[:, cluster * lift : (cluster + 1) * lift].sum(axis=1) % 2).any()
+            assert not (h_z[:, cluster * lift : (cluster + 1) * lift].sum(axis=1) % 2).any()
+
+    for name, row in [("cc136-2603.05398", published[3]), ("cc198-2603.05398", published[5])]:
+        h_x, h_z = build(*row[:3])
+        built = REGISTRY[name].build()
+        assert (h_x == built[0]).all() and (h_z == built[1]).all()
+
+
+def test_cp3_two_form_code_reproduces_published_parameters() -> None:
+    from itertools import combinations
+
+    from qec_transversal.codes import cp3_18_facets, simplicial_two_form
+
+    # arXiv:2611.38233 Sec. V A on the 18-vertex CP^3 of arXiv:1012.3235.
+    facets = cp3_18_facets()
+    assert len(facets) == len(set(facets)) == 622
+    faces = [{face for facet in facets for face in combinations(facet, size)} for size in range(1, 8)]
+    assert [len(f) for f in faces] == [18, 153, 783, 2110, 3021, 2177, 622]
+    assert sum((-1) ** i * len(f) for i, f in enumerate(faces)) == 4  # Euler characteristic of CP^3
+    # Pseudomanifold: every 5-simplex lies in exactly two facets.
+    assert all(sum(set(ridge) <= set(facet) for facet in facets) == 2 for ridge in sorted(faces[5])[:200])
+
+    h_x, h_z = simplicial_two_form(facets)
+    assert h_x.shape == (153, 783) and h_z.shape == (2110, 783)
+    assert not ((h_x.astype(np.int64) @ h_z.T.astype(np.int64)) % 2).any()
+    assert set(h_z.sum(axis=1)) == {4}
+    assert min(h_x.sum(axis=1)) == 8 and max(h_x.sum(axis=1)) == 16
+    assert rank(h_x) == 136 and rank(h_z) == 646
+    code = CSSCode(h_x, h_z)
+    assert (code.n, code.k) == (783, 1)
+    built = REGISTRY["cp783-2611.38233"].build()
+    assert (h_x == built[0]).all() and (h_z == built[1]).all()
+
+    # d_Z = 4: some empty tetrahedron has a boundary that is a nontrivial
+    # 2-cycle, i.e. a weight-4 Z logical operator.
+    triangles = sorted(faces[2])
+    index = {triangle: column for column, triangle in enumerate(triangles)}
+    stabilizer_rank = rank(h_z)
+    found = False
+    for tetrahedron in combinations(range(18), 4):
+        boundary = list(combinations(tetrahedron, 3))
+        if tetrahedron in faces[3] or any(triangle not in index for triangle in boundary):
+            continue
+        vector = np.zeros(783, dtype=np.uint8)
+        vector[[index[triangle] for triangle in boundary]] = 1
+        assert not (h_x.astype(np.int64) @ vector % 2).any()
+        if rank(np.vstack([h_z, vector])) > stabilizer_rank:
+            found = True
+            break
+    assert found

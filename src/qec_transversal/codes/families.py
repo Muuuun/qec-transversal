@@ -2038,6 +2038,89 @@ def quasi_dyadic(
     return h, h.copy()
 
 
+# The 622 facets of the 18-vertex triangulation CP^3_18 of Bagchi, Datta and
+# Singh (arXiv:1012.3235, appendix), in the order printed there: five hex
+# digits per facet, bit v set when vertex v belongs to it, with the paper's
+# a_1..a_9 at v = 0..8 and b_1..b_9 at v = 9..17.
+_CP3_18_FACETS = (
+    "000df0015f0019f000ef0016f001af00177004770033700637004d702197024970231702617004e7021a7024a70232702627"
+    "008db0035b00a5b0219b1089b1209b0231b10a1b1221b040eb0216b0a06b0c06b021ab0a0ab0c0ab048cb0234b04a4b0624b"
+    "0e04b1488b1a08b1c08b14a0b1620b1e00b0037300a7300c7300e3300cd310c931249310e1312613044e30236302a6308c63"
+    "0c4630a863224a30c4a3284a32a0a320e232262322a2328c232a82304cc306a430cc430e84305c8311c830d4832948331483"
+    "32483158831d083390833a08330e033260326a0334a033620325c0331c032cc032d403358032e8033d0033e003200dd2015d"
+    "2019d200ed2016d201ad011751047511075013351063511235204d5211553045531055221952249509315063150c31529115"
+    "0e1152a1151261519215162151c21532415390151e0153a015204e5111653016530465221a5224a503325039251192522925"
+    "30925226253062503a2511a2522a2530a2531145073050d305079052590531905269052d1052e1053260507a0515a0526a05"
+    "34a051d20536205358053d0053e00500ad9012d9210d901359211590a1992819910a990929918299290991a0990931906319"
+    "0c319291190e119162191c2191e019044e9204e908569205690a1690c4690a1a9281a90c4a9284a92852904ac9052c9054c9"
+    "214c9053490634905549215490c5490e14914a890d2891c2890d489294890d3090d509295090137101a7110c711187110e31"
+    "11a3101ad110cd1304d1118d1310d12a19111a911929132491390913a0910336108d6110d613056103961119610a96103a61"
+    "2a1a128d2130d212a92130e2105ac105cc111cc1314c10734105d4111d410cd4131541079410e94107a4115a811d28125d01"
+    "31d012cd012d5012e901008de2015e2085e0099e2091e040ee1016e0c06e1806e101ae0c0ae180ae048ce3014e2484e1c04e"
+    "3404e1098e1488e1c08e3090e3480e01176084760907601336086360923600cd62115608c56288562905600d960259602716"
+    "087160931608d162891629116044e6111660c46619066031a6111a6026a6086a6032a6092a60c4a6190a60332604cc631146"
+    "0cc462c846390463c04601d860358611986036860968605c860d486158861d086037060970605d060cd060d5062590631906"
+    "2c9062d106358063d0060135a2115a20a5a2125a1099a1219a00f1a0271a20b1a2131a10d1a1251a10e1a1261a1216a1a06a"
+    "121aa1a0aa0334a1314a3114a24a4a2324a1624a3224a3424a3304a1e04a20f0a0370a2170a30d0a1350a3150a30e0a2360a"
+    "3260a34a0a3340a0137208a720927208c7208e3228a522925210d921259208f1228b122931203362131620aa620b2621b062"
+    "131a2226a2286a20b2a22a2a21b0a228e222aa2226a422aa422b242362422e8423b0423e04211d821358223682296822b282"
+    "334823b08228f022970225d0231d022cd022d502208dc2099c044ec204ec3016c0c46c1846c3046c109ac209ac086ac206ac"
+    "10aac20aac182ac0c4ac3092c1862c3062c30a2c046cc206cc04acc20acc1464c3064c24a4c3424c1c44c0c68c14a8c1c28c"
+    "1c60c34a0c1847419074186341923402cd4224d4228d40ac541a454324542a854390543a05402d9422994067140c7140ad14"
+    "0e5142a914166141c6141e414039a4119a4229a4226a403aa411aa422aa4192a4066c4226c406ac422ac406cc41664432644"
+    "26a44362440ec441e4442e8443e04403d84076840d68407a8415a841d28407c84077040d70407d040ed042e90420ad8212d8"
+    "18998289981a19818a9828a982929808f18067180c71828b182931818d180e5181a51818e18166181c6181e4181856830568"
+    "1a168189a8289a81a1a8286a818aa828aa818d2828d2830d2818e2828e2830e28056c8216c80374805748067481354831548"
+    "0e5481a548236481664832648334481e4480d6882968828f080d7082970809a7018c701987018e3019a3009ad028ad0292d0"
+    "12cd0324d0198d01a8d02a8d0390d03a0d01ac5012d901a9902a99019a901ad1018d60139601a9600ba601b860139a01a9a0"
+    "2a9a00baa019aa02aaa01b8a0076c0236c007ac00bac02aac02b2c007cc013cc0334c01b8c03b0c00774007d4013d400ed40"
+    "1ad4013d80"
+)
+
+
+def cp3_18_facets() -> list[tuple[int, ...]]:
+    """Facets of the 18-vertex triangulation of ``CP^3`` (arXiv:1012.3235).
+
+    The smallest known triangulation of complex projective 3-space, found by
+    bistellar flips from the 30-vertex ``CP^3_30``: 622 six-dimensional
+    simplices on the vertices ``a_1..a_9`` (0..8) and ``b_1..b_9`` (9..17),
+    with face vector ``(18, 153, 783, 2110, 3021, 2177, 622)``.  Each facet is
+    a sorted 7-tuple of vertices.
+    """
+
+    masks = [int(_CP3_18_FACETS[i : i + 5], 16) for i in range(0, len(_CP3_18_FACETS), 5)]
+    return [tuple(v for v in range(18) if mask >> v & 1) for mask in masks]
+
+
+def simplicial_two_form(facets: Iterable[Sequence[int]]) -> tuple[BinaryMatrix, BinaryMatrix]:
+    """2-form homological code of a simplicial complex given by its facets.
+
+    One qubit per triangle; an X check per edge, acting on the triangles that
+    contain it; a Z check per tetrahedron, acting on its four faces.  Then
+    ``H_X H_Z^T = 0`` because a tetrahedron has two faces through each of its
+    edges, and ``k = dim H_2(K; F_2)`` (arXiv:2611.38233, Table I).  Faces of
+    each dimension are ordered lexicographically as sorted vertex tuples.
+    """
+
+    tops = [tuple(sorted(facet)) for facet in facets]
+    edges, triangles, tetrahedra = (
+        sorted({face for top in tops for face in combinations(top, size)}) for size in (2, 3, 4)
+    )
+    if not tetrahedra:
+        raise ValueError("the complex has no tetrahedra")
+    edge_index = {edge: row for row, edge in enumerate(edges)}
+    triangle_index = {triangle: column for column, triangle in enumerate(triangles)}
+    h_x = np.zeros((len(edges), len(triangles)), dtype=np.uint8)
+    h_z = np.zeros((len(tetrahedra), len(triangles)), dtype=np.uint8)
+    for column, triangle in enumerate(triangles):
+        for edge in combinations(triangle, 2):
+            h_x[edge_index[edge], column] = 1
+    for row, tetrahedron in enumerate(tetrahedra):
+        for triangle in combinations(tetrahedron, 3):
+            h_z[row, triangle_index[triangle]] = 1
+    return h_x, h_z
+
+
 __all__ = [
     "affine_plane_lift_seed",
     "apm_kasai",
@@ -2047,6 +2130,7 @@ __all__ = [
     "circulant",
     "cornucopia",
     "coset_lifted_product",
+    "cp3_18_facets",
     "cpm_pair_partition",
     "cpm_pair_partition_f4",
     "cyclic_shift",
@@ -2083,6 +2167,7 @@ __all__ = [
     "rotated_surface_code",
     "self_dual_bicycle",
     "semidirect_cyclic_table",
+    "simplicial_two_form",
     "small_color_code",
     "steane_code",
     "stitched_surface_code",
