@@ -2007,6 +2007,86 @@ def small_color_code(label: str) -> tuple[BinaryMatrix, BinaryMatrix]:
     return h, h.copy()
 
 
+# Codes found by adaptive simulated annealing, arXiv:2607.19574v2 Appendix F:
+# the weight-optimized stabilizer generators exactly as printed (one Pauli
+# string per generator, "_" for identity).  "swel" codes come from its
+# Sec. F.2 (self-dual with equivalent logicals, H_X = H_Z), "css" codes from
+# Sec. F.1.  The [[20,4,4]] SWEL code is also the paper's [[20,4,4]] CSS
+# entry: both sections print the same sixteen generators.
+_ANNEALED_STABILIZERS: dict[str, tuple[str, ...]] = {
+    "swel_20_4_4": (
+        "X______X_X_X_XX_X_X_",
+        "_X_____X__XX__XX_XX_",
+        "__X_______XXX__XXX_X",
+        "___X_____XX_XXX_X__X",
+        "____X____X_XX_XX__XX",
+        "_____X___XXXXX___XX_",
+        "______XX__X__X__XXXX",
+        "________X___XXXXXXX_",
+        "Z______Z_Z_Z_ZZ_Z_Z_",
+        "_Z_____Z__ZZ__ZZ_ZZ_",
+        "__Z_______ZZZ__ZZZ_Z",
+        "___Z_____ZZ_ZZZ_Z__Z",
+        "____Z____Z_ZZ_ZZ__ZZ",
+        "_____Z___ZZZZZ___ZZ_",
+        "______ZZ__Z__Z__ZZZZ",
+        "________Z___ZZZZZZZ_",
+    ),
+    "swel_20_6_4": (
+        "X__X____X__X__X_X___",
+        "_X___X________X_XX_X",
+        "X_____X____X___X_X_X",
+        "__X_____X_X_X_XX_XX_",
+        "___X___XX_X__X___XXX",
+        "____X__XXX___XXX_X__",
+        "_____X__XXXXXX___X__",
+        "Z__Z____Z__Z__Z_Z___",
+        "_Z___Z________Z_ZZ_Z",
+        "Z_____Z____Z___Z_Z_Z",
+        "__Z_____Z_Z_Z_ZZ_ZZ_",
+        "___Z___ZZ_Z__Z___ZZZ",
+        "____Z__ZZZ___ZZZ_Z__",
+        "_____Z__ZZZZZZ___Z__",
+    ),
+    "css_22_4_5": (
+        "__X__X__X___XX________",
+        "_X_X__X____XX____X___X",
+        "____XXX________X_X_X_X",
+        "X__XX_X______XX__X____",
+        "__X_X_X__X_X_____X__X_",
+        "XXXX__XX_______X______",
+        "______X__X__X_XXXX____",
+        "__X___XX__X_____XX_X__",
+        "_X_X___X_X___X____XX__",
+        "Z___Z____Z_____Z__Z___",
+        "__Z___Z__Z__Z____Z_Z_Z",
+        "___Z___Z________ZZZZZ_",
+        "___Z_Z_Z__Z__Z____Z__Z",
+        "__Z_ZZZ_______Z_ZZ____",
+        "__ZZ___ZZ_Z____Z_Z____",
+        "Z_Z___ZZ_____Z___Z__Z_",
+        "___Z___ZZZ_Z_Z__Z_____",
+        "ZZ_Z_Z_ZZ__________Z__",
+    ),
+}
+
+
+def annealed_css_code(label: str) -> tuple[BinaryMatrix, BinaryMatrix]:
+    """A CSS code found by simulated annealing in arXiv:2607.19574.
+
+    ``label`` is ``"swel_20_4_4"`` or ``"swel_20_6_4"`` (SWEL codes of its
+    Sec. F.2: self-dual, with a logical basis shared by X and Z, the class
+    the paper shows to be exactly the CSS codes with transversal global
+    Hadamard and phase gates) or ``"css_22_4_5"`` (Sec. F.1, a general CSS
+    code with ``H_X != H_Z``).  Rows are the printed generators, in order.
+    """
+
+    strings = _ANNEALED_STABILIZERS[label]
+    h_x = np.array([[c == "X" for c in s] for s in strings if "X" in s], dtype=np.uint8)
+    h_z = np.array([[c == "Z" for c in s] for s in strings if "Z" in s], dtype=np.uint8)
+    return h_x, h_z
+
+
 def quasi_dyadic(
     ell: int,
     signatures: Sequence[Sequence[Sequence[int]]],
@@ -2123,6 +2203,7 @@ def simplicial_two_form(facets: Iterable[Sequence[int]]) -> tuple[BinaryMatrix, 
 
 __all__ = [
     "affine_plane_lift_seed",
+    "annealed_css_code",
     "apm_kasai",
     "bipartite_grid",
     "bivariate_bicycle",

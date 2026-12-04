@@ -1157,6 +1157,46 @@ def test_mixed_boundary_color_code_reproduces_published_parameters() -> None:
     assert distance(h_x, h_z) == 4  # Z-type logicals
 
 
+def test_annealed_css_codes_reproduce_published_parameters() -> None:
+    from itertools import combinations
+
+    from qec_transversal.codes import annealed_css_code
+
+    # arXiv:2607.19574v2 Appendix F and Table 1: stabilizer generators as
+    # printed.  Per code: [[n, k, d]], generator weights, whether H_X = H_Z
+    # (SWEL codes), and the published number of minimum-weight nontrivial
+    # logical operators of each type.
+    for label, name, (n, k, d), weights, self_dual, min_weight_logicals in [
+        ("swel_20_4_4", "swel20k4-2607.19574", (20, 4, 4), [8] * 8, True, 5),
+        ("swel_20_6_4", "swel20k6-2607.19574", (20, 6, 4), [6, 6, 6, 8, 8, 8, 8], True, 53),
+        ("css_22_4_5", "css22k4-2607.19574", (22, 4, 5), [5] + [7] * 8, False, 63),
+    ]:
+        h_x, h_z = annealed_css_code(label)
+        assert h_x.shape == h_z.shape == ((n - k) // 2, n)
+        assert sorted(h_x.sum(axis=1)) == weights and sorted(h_z.sum(axis=1)) == weights
+        assert bool((h_x == h_z).all()) is self_dual
+        assert not ((h_x.astype(np.int64) @ h_z.T.astype(np.int64)) % 2).any()
+        code = CSSCode(h_x, h_z)
+        assert (code.n, code.k) == (n, k)
+        built = REGISTRY[name].build()
+        assert (h_x == built[0]).all() and (h_z == built[1]).all()
+
+        # Exact distance and minimum-weight logical counts, both types.
+        def logicals(checks: np.ndarray, stabilizers: np.ndarray, weight: int) -> int:
+            r = rank(stabilizers)
+            count = 0
+            for s in combinations(range(n), weight):
+                v = np.zeros(n, np.uint8)
+                v[list(s)] = 1
+                if not ((checks.astype(np.int64) @ v) % 2).any() and rank(np.vstack([stabilizers, v])) > r:
+                    count += 1
+            return count
+
+        for checks, stabilizers in [(h_z, h_x), (h_x, h_z)]:
+            assert not any(logicals(checks, stabilizers, w) for w in range(1, d))
+            assert logicals(checks, stabilizers, d) == min_weight_logicals
+
+
 def test_weight_six_generalized_bicycle_codes_reproduce_published_parameters() -> None:
     from itertools import combinations
 

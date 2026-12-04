@@ -16,6 +16,7 @@ import numpy as np
 from ..utils.gf2 import BinaryMatrix
 from .families import (
     affine_plane_lift_seed,
+    annealed_css_code,
     apm_kasai,
     bipartite_grid,
     bivariate_bicycle,
@@ -575,6 +576,16 @@ REGISTRY: dict[str, NamedCode] = {
         # The [[20,4,4]] with mixed color and Pauli boundaries (Eq. (48), the
         # "pauli" code of its Table 2), H_X != H_Z.
         NamedCode("color20pauli-2611.23420", "color", lambda: small_color_code("20_4_4_pauli"), 20, 4, 4, source="arXiv:2611.23420 Eq. (48)"),
+        # Codes found by adaptive simulated annealing, arXiv:2607.19574v2
+        # Appendix F (printed stabilizer generators).  Two of its SWEL codes
+        # (self-dual with equivalent logicals, Sec. F.2: the class with
+        # transversal global H and S) -- the [[20,4,4]], which is also its
+        # [[20,4,4]] CSS entry, and the [[20,6,4]] whose automorphisms its
+        # Appendix H studies -- and the smallest non-self-dual CSS code of
+        # Sec. F.1, the [[22,4,5]].  Distances as in its Table 1.
+        NamedCode("swel20k4-2607.19574", "annealed", lambda: annealed_css_code("swel_20_4_4"), 20, 4, 4, source="arXiv:2607.19574 App. F.2"),
+        NamedCode("swel20k6-2607.19574", "annealed", lambda: annealed_css_code("swel_20_6_4"), 20, 6, 4, source="arXiv:2607.19574 App. F.2"),
+        NamedCode("css22k4-2607.19574", "annealed", lambda: annealed_css_code("css_22_4_5"), 22, 4, 5, source="arXiv:2607.19574 App. F.1"),
         # Explicit CPM pair-partition extensions, arXiv:2611.28847 Table 1: the
         # pair partition and integer shift parameters of a published seed are
         # frozen and re-solved at a larger circulant size, with no candidate
