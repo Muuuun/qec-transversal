@@ -1389,3 +1389,39 @@ def test_cp3_two_form_code_reproduces_published_parameters() -> None:
             found = True
             break
     assert found
+
+
+def test_punctured_bivariate_bicycle_codes_reproduce_published_parameters() -> None:
+    from qec_transversal.codes import bivariate_bicycle, punctured_bivariate_bicycle
+
+    # arXiv:2612.11514 Table 3 (rows as printed): l, m, kept rows, A, B and
+    # the published [[n, k]]; the number of kept checks per type is J*m.
+    a_476 = [(0, 3), (1, 0), (4, 15), (6, 12), (11, 4), (11, 6), (12, 14), (13, 4)]
+    b_476 = [(1, 8), (4, 16), (6, 7), (7, 4), (9, 9), (12, 8), (13, 8), (13, 13)]
+    a_90 = [(0, 1), (1, 4), (2, 2), (3, 2), (4, 4)]
+    b_90 = [(0, 0), (1, 2), (2, 1), (3, 5), (4, 4)]
+    for l, m, kept, a, b, (n, k), redundant in [
+        (14, 17, range(8), a_476, b_476, (476, 204), 0),
+        # [[90,40,6]]: two kept checks of each type are products of the others.
+        (5, 9, range(3), a_90, b_90, (90, 40), 2),
+    ]:
+        h_x, h_z = punctured_bivariate_bicycle(l, m, a, b, kept)
+        weight = len(a) + len(b)
+        assert h_x.shape == h_z.shape == (len(kept) * m, n)
+        assert (h_x.sum(axis=1) == weight).all() and (h_z.sum(axis=1) == weight).all()
+        assert not ((h_x.astype(np.int64) @ h_z.T.astype(np.int64)) % 2).any()
+        assert rank(h_x) == rank(h_z) == len(kept) * m - redundant
+        code = CSSCode(h_x, h_z)
+        assert (code.n, code.k) == (n, k)
+        # Every qubit stays in at least one kept check of each type.
+        assert h_x.sum(axis=0).min() >= 1 and h_z.sum(axis=0).min() >= 1
+        # The kept checks are exactly the parent's rows with first label in kept.
+        parent_x, parent_z = bivariate_bicycle(l, m, a, b)
+        rows = [i * m + j for i in kept for j in range(m)]
+        assert (h_x == parent_x[rows]).all() and (h_z == parent_z[rows]).all()
+
+    built = REGISTRY["pbb476-2612.11514"].build()
+    h_x, h_z = punctured_bivariate_bicycle(14, 17, a_476, b_476, range(8))
+    assert (built[0] == h_x).all() and (built[1] == h_z).all()
+    with pytest.raises(ValueError):
+        punctured_bivariate_bicycle(5, 9, a_90, b_90, [5])

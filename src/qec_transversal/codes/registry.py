@@ -45,6 +45,7 @@ from .families import (
     paired_symmetric_14,
     permutation_group_table,
     polynomial_minor_code,
+    punctured_bivariate_bicycle,
     qt_local_code,
     quadcycle,
     quantum_reed_muller_15,
@@ -309,6 +310,19 @@ REGISTRY: dict[str, NamedCode] = {
         # the catalogue's largest exact figure of merit; d = 14 is the paper's
         # MILP-exact distance.
         NamedCode("bb180-2610.06623", "bivariate-bicycle", _bb(10, 9, [(0, 0), (2, 2), (5, 1)], [(0, 0), (3, 3)]), 180, 4, 14, source="arXiv:2610.06623 Table 3"),
+        # Bivariate bicycle codes with heavier checks, arXiv:2612.11714 Table 4
+        # (support sets F, G on C_l x C_m, cell q = i*m + j -> x^i y^j; rows with
+        # twist s = 0): the weight-14 [[360,64,30]] benchmark of its abstract
+        # (W14-24a) and the worked example of its App. A.1 (W14-02, Eq. (22)).
+        # Every distance in that table is exact.  The weight-8 [[120,18,12]]
+        # (W8-02) rebuilds too but its census overran the sweep's per-code
+        # time cap.
+        NamedCode("bb360k64-2612.11714", "bivariate-bicycle", _bb(6, 30, [(0, 0), (0, 6), (0, 10), (1, 4), (2, 7), (4, 21), (5, 29)], [(0, 0), (1, 29), (2, 16), (3, 5), (3, 14), (4, 6), (5, 18)]), 360, 64, 30, source="arXiv:2612.11714 Table 4 (W14-24a)"),
+        NamedCode("bb90k28-2612.11714", "bivariate-bicycle", _bb(3, 15, [(0, 0), (0, 1), (0, 6), (1, 14), (2, 0), (2, 2), (2, 4)], [(0, 0), (0, 1), (0, 7), (1, 2), (2, 7), (2, 9), (2, 13)]), 90, 28, 10, source="arXiv:2612.11714 Table 4 (W14-02), Eq. (22)"),
+        # Punctured bivariate bicycle codes for static qubits, arXiv:2612.11514
+        # Table 3: the weight-16 bounded-disk code at rate 3/7 that saturates
+        # the puncturing cap d = w (rows i = 0..7 of 14 kept).  d = 16 exact.
+        NamedCode("pbb476-2612.11514", "punctured-bivariate-bicycle", lambda: punctured_bivariate_bicycle(14, 17, [(0, 3), (1, 0), (4, 15), (6, 12), (11, 4), (11, 6), (12, 14), (13, 4)], [(1, 8), (4, 16), (6, 7), (7, 4), (9, 9), (12, 8), (13, 8), (13, 13)], range(8)), 476, 204, 16, source="arXiv:2612.11514 Table 3"),
         # Coprime bivariate bicycle codes, Wang-Mueller arXiv:2408.10001.
         NamedCode("coprime30", "coprime-bb", _bb(3, 5, [(0, 0), (1, 1), (2, 2)], [(0, 0), (2, 2), (1, 2)]), 30, 4, 6, source="arXiv:2408.10001"),
         NamedCode("coprime42", "coprime-bb", _bb(3, 7, [(0, 0), (2, 2), (0, 3)], [(0, 0), (2, 2), (1, 3)]), 42, 6, 6, source="arXiv:2408.10001"),

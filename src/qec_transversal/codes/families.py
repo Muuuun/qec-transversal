@@ -87,6 +87,30 @@ def bivariate_bicycle(
     return h_x, h_z
 
 
+def punctured_bivariate_bicycle(
+    l: int,
+    m: int,
+    a_monomials: Iterable[Sequence[int]],
+    b_monomials: Iterable[Sequence[int]],
+    kept_rows: Iterable[int],
+) -> tuple[BinaryMatrix, BinaryMatrix]:
+    """Punctured bivariate bicycle code of arXiv:2612.11514, Sec. I.2.
+
+    The checks of ``bivariate_bicycle(l, m, A, B)`` carry labels ``(i, j)``
+    in ``Z_l x Z_m``; only those whose first label ``i`` lies in
+    ``kept_rows`` are kept, the same set for ``H_X`` and ``H_Z``, and all
+    ``n = 2 l m`` data qubits stay.  Each switched-off check that is
+    independent of the kept ones frees one logical qubit.
+    """
+
+    kept = sorted({int(i) for i in kept_rows})
+    if not kept or kept[0] < 0 or kept[-1] >= l:
+        raise ValueError("kept_rows must be a nonempty subset of range(l)")
+    h_x, h_z = bivariate_bicycle(l, m, a_monomials, b_monomials)
+    rows = [i * m + j for i in kept for j in range(m)]
+    return h_x[rows], h_z[rows]
+
+
 def trivariate_tricycle(
     l: int,
     m: int,
@@ -2237,6 +2261,7 @@ __all__ = [
     "permutation_group_table",
     "polynomial_minor_code",
     "projective_ccz_48",
+    "punctured_bivariate_bicycle",
     "qt_local_code",
     "quadcycle",
     "quantum_reed_muller_15",
