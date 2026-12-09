@@ -132,6 +132,36 @@ def _clp_a4() -> tuple[BinaryMatrix, BinaryMatrix]:
     return coset_lifted_product(table, [h], a, b)
 
 
+def _lu_seed_27() -> tuple[BinaryMatrix, BinaryMatrix]:
+    # The CSS code D_27 of arXiv:2612.11944 App. C, Eqs. (C14)-(C16): six
+    # bottom qubits i in B_0 = {0..5}, then one top qubit t_J for every
+    # J subset of B_0 with |J| = 4 (15, lexicographic) and |J| = 5 (6).  X checks
+    # A_i = X_i prod_{J containing i} X_{t_J}; with H_J = Z_{t_J} prod_{i in J} Z_i
+    # and J_0 = {0,1,2,3}, the twenty Z checks are H_J H_{J_0} (|J| = 4,
+    # J != J_0) and H_J (|J| = 5).  n = 27, k = 1, d = 3.
+    from itertools import combinations
+
+    tops = list(combinations(range(6), 4)) + list(combinations(range(6), 5))
+    col = {subset: 6 + i for i, subset in enumerate(tops)}
+    h_x = np.zeros((6, 27), dtype=np.uint8)
+    for i in range(6):
+        h_x[i, i] = 1
+        for subset in tops:
+            if i in subset:
+                h_x[i, col[subset]] = 1
+
+    def h_j(subset: tuple[int, ...]) -> BinaryMatrix:
+        row = np.zeros(27, dtype=np.uint8)
+        row[col[subset]] = 1
+        row[list(subset)] = 1
+        return row
+
+    j0 = (0, 1, 2, 3)
+    z_rows = [h_j(s) ^ h_j(j0) for s in tops if len(s) == 4 and s != j0]
+    z_rows += [h_j(s) for s in tops if len(s) == 5]
+    return h_x, np.array(z_rows, dtype=np.uint8)
+
+
 def _mitten(
     orders: Sequence[int],
     inverting: Sequence[Sequence[int]],
@@ -323,6 +353,12 @@ REGISTRY: dict[str, NamedCode] = {
         # Table 3: the weight-16 bounded-disk code at rate 3/7 that saturates
         # the puncturing cap d = w (rows i = 0..7 of 14 kept).  d = 16 exact.
         NamedCode("pbb476-2612.11514", "punctured-bivariate-bicycle", lambda: punctured_bivariate_bicycle(14, 17, [(0, 3), (1, 0), (4, 15), (6, 12), (11, 4), (11, 6), (12, 14), (13, 4)], [(1, 8), (4, 16), (6, 7), (7, 4), (9, 9), (12, 8), (13, 8), (13, 13)], range(8)), 476, 204, 16, source="arXiv:2612.11514 Table 3"),
+        # Weight-8 bivariate bicycle codes from the adversarial-game optimizer of
+        # arXiv:2612.12458, Table 7 (A and B with four monomials each; x the
+        # l-cycle, y the m-cycle).  The table's smallest code, [[42,6,7]] at
+        # kd/n = 1, and the [[60,12,7]]; both distances certified by MILP.
+        NamedCode("bb42k6-2612.12458", "bivariate-bicycle", _bb(3, 7, [(0, 0), (0, 1), (1, 0), (1, 3)], [(0, 0), (0, 1), (2, 2), (2, 4)]), 42, 6, 7, source="arXiv:2612.12458 Table 7"),
+        NamedCode("bb60k12-2612.12458", "bivariate-bicycle", _bb(3, 10, [(0, 0), (0, 1), (0, 3), (1, 8)], [(0, 0), (0, 4), (1, 9), (2, 1)]), 60, 12, 7, source="arXiv:2612.12458 Table 7"),
         # Coprime bivariate bicycle codes, Wang-Mueller arXiv:2408.10001.
         NamedCode("coprime30", "coprime-bb", _bb(3, 5, [(0, 0), (1, 1), (2, 2)], [(0, 0), (2, 2), (1, 2)]), 30, 4, 6, source="arXiv:2408.10001"),
         NamedCode("coprime42", "coprime-bb", _bb(3, 7, [(0, 0), (2, 2), (0, 3)], [(0, 0), (2, 2), (1, 3)]), 42, 6, 6, source="arXiv:2408.10001"),
@@ -600,6 +636,11 @@ REGISTRY: dict[str, NamedCode] = {
         NamedCode("swel20k4-2607.19574", "annealed", lambda: annealed_css_code("swel_20_4_4"), 20, 4, 4, source="arXiv:2607.19574 App. F.2"),
         NamedCode("swel20k6-2607.19574", "annealed", lambda: annealed_css_code("swel_20_6_4"), 20, 6, 4, source="arXiv:2607.19574 App. F.2"),
         NamedCode("css22k4-2607.19574", "annealed", lambda: annealed_css_code("css_22_4_5"), 22, 4, 5, source="arXiv:2607.19574 App. F.1"),
+        # A distance-three CSS code that a transversal T layer maps onto a
+        # stabilizer code whose local Clifford class contains no CSS code,
+        # arXiv:2612.11944 App. C (Eq. (C16), Prop. C.1): D_27, the seed
+        # code of its 27-qubit LU-but-not-LC pair.  d = 3 exact.
+        NamedCode("lu27-2612.11944", "lu-css-seed", _lu_seed_27, 27, 1, 3, source="arXiv:2612.11944 Eq. (C16)"),
         # Explicit CPM pair-partition extensions, arXiv:2611.28847 Table 1: the
         # pair partition and integer shift parameters of a published seed are
         # frozen and re-solved at a larger circulant size, with no candidate
