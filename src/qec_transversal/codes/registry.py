@@ -162,6 +162,19 @@ def _lu_seed_27() -> tuple[BinaryMatrix, BinaryMatrix]:
     return h_x, np.array(z_rows, dtype=np.uint8)
 
 
+def _joined_repetition_seed() -> BinaryMatrix:
+    # The [11,2,6] classical code of arXiv:2612.17243 App. A, Eq. (7): two
+    # five-bit repetition codes (bits 0-4, checks 0-3; bits 5-9, checks 4-7)
+    # joined by check 8 on bits 0, 5 and 10.  Full row rank 9, kernel of
+    # dimension 2 and minimum weight 6.
+    h = np.zeros((9, 11), dtype=np.uint8)
+    for block in range(2):
+        for i in range(4):
+            h[4 * block + i, 5 * block + i] = h[4 * block + i, 5 * block + i + 1] = 1
+    h[8, [0, 5, 10]] = 1
+    return h
+
+
 def _mitten(
     orders: Sequence[int],
     inverting: Sequence[Sequence[int]],
@@ -359,6 +372,12 @@ REGISTRY: dict[str, NamedCode] = {
         # kd/n = 1, and the [[60,12,7]]; both distances certified by MILP.
         NamedCode("bb42k6-2612.12458", "bivariate-bicycle", _bb(3, 7, [(0, 0), (0, 1), (1, 0), (1, 3)], [(0, 0), (0, 1), (2, 2), (2, 4)]), 42, 6, 7, source="arXiv:2612.12458 Table 7"),
         NamedCode("bb60k12-2612.12458", "bivariate-bicycle", _bb(3, 10, [(0, 0), (0, 1), (0, 3), (1, 8)], [(0, 0), (0, 4), (1, 9), (2, 1)]), 60, 12, 7, source="arXiv:2612.12458 Table 7"),
+        # Odd-degree quotient of the gross code, arXiv:2612.16440 Sec. S3.2:
+        # the gross code (Z12 x Z6, a = x^3+y+y^2, b = y^3+x+x^2) reduced by
+        # N = <x^4 y^4> of order 3.  G/N = Z12 x Z2 with generators x and
+        # y^3, and y = x^8 y^3 mod N, so a -> x^3+x^4+x^8 y, b -> x+x^2+y
+        # (y now of order 2).  [[48,8,4]], d by tropidist in the paper.
+        NamedCode("gq48-2612.16440", "bivariate-bicycle", _bb(12, 2, [(3, 0), (4, 0), (8, 1)], [(0, 1), (1, 0), (2, 0)]), 48, 8, 4, source="arXiv:2612.16440 Sec. S3.2"),
         # Coprime bivariate bicycle codes, Wang-Mueller arXiv:2408.10001.
         NamedCode("coprime30", "coprime-bb", _bb(3, 5, [(0, 0), (1, 1), (2, 2)], [(0, 0), (2, 2), (1, 2)]), 30, 4, 6, source="arXiv:2408.10001"),
         NamedCode("coprime42", "coprime-bb", _bb(3, 7, [(0, 0), (2, 2), (0, 3)], [(0, 0), (2, 2), (1, 3)]), 42, 6, 6, source="arXiv:2408.10001"),
@@ -508,6 +527,11 @@ REGISTRY: dict[str, NamedCode] = {
         # weight 6, hence d = 6.  The one-sheet [[225,9,6]] product already
         # appears in earlier decoding studies (its Refs. [46, 47]).
         NamedCode("hgp900-2611.35502", "hypergraph-product", lambda: hypergraph_product(affine_plane_lift_seed(2), affine_plane_lift_seed(2)), 900, 36, 6, source="arXiv:2611.35502 Sec. 6.1, App. E.1"),
+        # Hypergraph product of the joined-repetition [11,2,6] code with
+        # itself, arXiv:2612.17243 App. A, Eqs. (7)-(8): n = 11^2 + 9^2,
+        # k = 2^2 (the transpose code is trivial) and d = 6, the host into
+        # which the paper embeds four [[13,1,3]] surface codes.
+        NamedCode("hgp202-2612.17243", "hypergraph-product", lambda: hypergraph_product(_joined_repetition_seed(), _joined_repetition_seed()), 202, 4, 6, source="arXiv:2612.17243 App. A, Eqs. (7)-(8)"),
         NamedCode("lacross65", "la-cross", lambda: la_cross(7, 3), 65, 9, 4, source="arXiv:2404.13010"),
         NamedCode("lacross400", "la-cross", lambda: la_cross(16, 4), 400, 16, 8, source="arXiv:2404.13010"),
         NamedCode("lifted-b1", "lifted-product", lifted_product_b1, 882, 24, 24, d_is_upper_bound=True, source="arXiv:1904.02703 B1"),
