@@ -175,6 +175,34 @@ def _joined_repetition_seed() -> BinaryMatrix:
     return h
 
 
+def _many_hypercube(*sizes: int) -> Callable[[], tuple[BinaryMatrix, BinaryMatrix]]:
+    # Many-hypercube codes D_{n_1,...,n_L} of arXiv:2512.00561 Sec. II: the
+    # [[4,2,2]] code D_4 and the [[6,4,2]] code D_6 concatenated level by
+    # level.  D_n has the all-X and all-Z checks and the logical operators
+    # Z_1 = Z1 Z2, X_1 = X2 X3, Z_2 = Z2 Z3, X_2 = X1 X2, and for n = 6 the same
+    # again on qubits 4-6.  A level-l code takes n_l blocks of the level
+    # below: each lower logical Z (X), multiplied over all blocks, is a new
+    # Z (X) check, and multiplied over the blocks of an outer logical it is a
+    # new logical.  Qubit Q_{i,j,...} sits at index i + n_1 (j + ...).
+    z_sets = {4: [(0, 1), (1, 2)], 6: [(0, 1), (1, 2), (3, 4), (4, 5)]}
+    x_sets = {4: [(1, 2), (0, 1)], 6: [(1, 2), (0, 1), (4, 5), (3, 4)]}
+
+    def build() -> tuple[BinaryMatrix, BinaryMatrix]:
+        h_x = h_z = np.zeros((0, 1), dtype=np.uint8)
+        l_x = l_z = np.ones((1, 1), dtype=np.uint8)  # one bare qubit
+        for size in sizes:
+            eye = np.eye(size, dtype=np.uint8)
+            ones = np.ones((1, size), dtype=np.uint8)
+            pick_x = np.array([[b in s for b in range(size)] for s in x_sets[size]], dtype=np.uint8)
+            pick_z = np.array([[b in s for b in range(size)] for s in z_sets[size]], dtype=np.uint8)
+            h_x = np.vstack([np.kron(eye, h_x), np.kron(ones, l_x)])
+            h_z = np.vstack([np.kron(eye, h_z), np.kron(ones, l_z)])
+            l_x, l_z = np.kron(pick_x, l_x), np.kron(pick_z, l_z)
+        return h_x, h_z
+
+    return build
+
+
 def _mitten(
     orders: Sequence[int],
     inverting: Sequence[Sequence[int]],
@@ -665,6 +693,13 @@ REGISTRY: dict[str, NamedCode] = {
         # arXiv:2612.11944 App. C (Eq. (C16), Prop. C.1): D_27, the seed
         # code of its 27-qubit LU-but-not-LC pair.  d = 3 exact.
         NamedCode("lu27-2612.11944", "lu-css-seed", _lu_seed_27, 27, 1, 3, source="arXiv:2612.11944 Eq. (C16)"),
+        # Many-hypercube codes, arXiv:2512.00561 Sec. II.2: concatenations of
+        # the [[4,2,2]] and [[6,4,2]] error-detecting codes with the paper's
+        # logical bases.  Its two mixed level-2 codes, both [[24,8,4]]: D_{6,4}
+        # ([[6,4,2]] at level 1, [[4,2,2]] at level 2) and D_{4,6} (the reverse
+        # order).  d = 4 as published.
+        NamedCode("mhc64-2512.00561", "many-hypercube", _many_hypercube(6, 4), 24, 8, 4, source="arXiv:2512.00561 Sec. II.2"),
+        NamedCode("mhc46-2512.00561", "many-hypercube", _many_hypercube(4, 6), 24, 8, 4, source="arXiv:2512.00561 Sec. II.2"),
         # Explicit CPM pair-partition extensions, arXiv:2611.28847 Table 1: the
         # pair partition and integer shift parameters of a published seed are
         # frozen and re-solved at a larger circulant size, with no candidate
