@@ -203,6 +203,36 @@ def _many_hypercube(*sizes: int) -> Callable[[], tuple[BinaryMatrix, BinaryMatri
     return build
 
 
+def _two_level_h2(l1: int, l2: int) -> Callable[[], tuple[BinaryMatrix, BinaryMatrix]]:
+    # Binary two-level codes on H_2 x H_2 of arXiv:2612.19804 Sec. 5.5
+    # (Prop. 5.11, Table 4): the Hermitian construction with q = 2 and
+    # multiplier 1 on C = (F_4^8 (x) B_-) + (A (x) B), where A = C(L_1),
+    # B = C(L_2), A_- = C(L_1^perp), B_- = C(L_2^perp) are evaluation codes on
+    # the 8 affine points of the Hermitian curve Y^2 + Y = X^3 over F_4
+    # (two points over each x).  For L_1, L_2 in {L^(5), L^(7)} the check code
+    # (F_4^8 (x) B_-) + (A_- (x) B) is closed under Frobenius, so with
+    # 1 -> X, w -> Z the stabilizer group is the CSS group with H_X = H_Z =
+    # its binary subfield subcode, (I_8 (x) b_-) stacked on (a_- (x) b):
+    # C((L^(7))^perp) = C({1}) restricts to the repetition code,
+    # C((L^(5))^perp) = C({1, X, X^2}) to the even-weight code on the four
+    # fibres with both points of a fibre equal, and b is the dual of b_-.
+    pair = np.ones((1, 2), dtype=np.uint8)
+    lower = {
+        7: np.ones((1, 8), dtype=np.uint8),
+        5: np.kron(np.array([[1, 1, 0, 0], [0, 1, 1, 0], [0, 0, 1, 1]], dtype=np.uint8), pair),
+    }
+    upper = {
+        7: np.hstack([np.ones((7, 1), dtype=np.uint8), np.eye(7, dtype=np.uint8)]),
+        5: np.vstack([np.kron(np.eye(4, dtype=np.uint8), pair), np.tile(np.array([[1, 0]], dtype=np.uint8), 4)]),
+    }
+
+    def build() -> tuple[BinaryMatrix, BinaryMatrix]:
+        h = np.vstack([np.kron(np.eye(8, dtype=np.uint8), lower[l2]), np.kron(lower[l1], upper[l2])])
+        return h, h.copy()
+
+    return build
+
+
 def _mitten(
     orders: Sequence[int],
     inverting: Sequence[Sequence[int]],
@@ -700,6 +730,13 @@ REGISTRY: dict[str, NamedCode] = {
         # order).  d = 4 as published.
         NamedCode("mhc64-2512.00561", "many-hypercube", _many_hypercube(6, 4), 24, 8, 4, source="arXiv:2512.00561 Sec. II.2"),
         NamedCode("mhc46-2512.00561", "many-hypercube", _many_hypercube(4, 6), 24, 8, 4, source="arXiv:2512.00561 Sec. II.2"),
+        # Binary two-level codes on H_2 x H_2, arXiv:2612.19804 Sec. 5.5
+        # (Prop. 5.11, Table 4): Hermitian construction on evaluation codes of
+        # the Hermitian curve over F_4.  Two of the four members whose
+        # check code is Frobenius-closed, hence self-dual CSS: (L_1, L_2) =
+        # (L5, L5) and (L7, L5).  d = 4 as published.
+        NamedCode("tl64k4-2612.19804", "two-level-hermitian", _two_level_h2(5, 5), 64, 4, 4, source="arXiv:2612.19804 Table 4"),
+        NamedCode("tl64k12-2612.19804", "two-level-hermitian", _two_level_h2(7, 5), 64, 12, 4, source="arXiv:2612.19804 Table 4"),
         # Explicit CPM pair-partition extensions, arXiv:2611.28847 Table 1: the
         # pair partition and integer shift parameters of a published seed are
         # frozen and re-solved at a larger circulant size, with no candidate

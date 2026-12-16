@@ -1425,3 +1425,62 @@ def test_punctured_bivariate_bicycle_codes_reproduce_published_parameters() -> N
     assert (built[0] == h_x).all() and (built[1] == h_z).all()
     with pytest.raises(ValueError):
         punctured_bivariate_bicycle(5, 9, a_90, b_90, [5])
+
+
+def test_two_level_hermitian_codes_match_the_f4_construction() -> None:
+    from qec_transversal.codes.registry import _two_level_h2
+
+    # arXiv:2612.19804 Sec. 5.5 (Prop. 5.11, Table 4), rebuilt over
+    # F_4 = {0, 1, w, w^2} (coded 0..3) from monomial evaluations on the affine
+    # points of the Hermitian curve Y^2 + Y = X^3: constituent
+    # C = (F_4^8 (x) B_-) + (A (x) B), check code (F_4^8 (x) B_-) + (A_-^(2) (x) B).
+    mul = [[0, 0, 0, 0], [0, 1, 2, 3], [0, 2, 3, 1], [0, 3, 1, 2]]
+
+    def power(a: int, e: int) -> int:
+        return 1 if e == 0 else mul[a][power(a, e - 1)]
+
+    points = [(x, y) for x in range(4) for y in range(4) if mul[y][y] ^ y == power(x, 3)]
+    assert len(points) == 8
+    box = [(i, j) for i in range(4) for j in range(2)]
+    sets = {5: [(0, 0), (1, 0), (2, 0), (3, 0), (0, 1)]}
+    sets[7] = sets[5] + [(1, 1), (2, 1)]
+
+    def ev(monomials):
+        return [[mul[power(x, i)][power(y, j)] for x, y in points] for i, j in monomials]
+
+    def perp(monomials):  # reflected complement, T = X^3 Y
+        return [m for m in box if (3 - m[0], 1 - m[1]) not in monomials]
+
+    def two_level(a, b_minus, b):  # (F_4^8 (x) b_minus) + (a (x) b) as F_4 words
+        unit = [[int(p == q) for q in range(8)] for p in range(8)]
+        return [[mul[s][t] for s in u for t in v] for u, v in [(u, v) for u in unit for v in b_minus] + [(u, v) for u in a for v in b]]
+
+    def symplectic(words):  # 1 -> X, w -> Z; an F_4-linear code is spanned by v and w v
+        rows = [[mul[s][c] for c in v] for v in words for s in (1, 2)]
+        return np.array([[c & 1 for c in r] + [c >> 1 for c in r] for r in rows], dtype=np.uint8)
+
+    for (l1, l2), k in {(5, 5): 4, (7, 5): 12, (5, 7): 12, (7, 7): 36}.items():
+        a, b = ev(sets[l1]), ev(sets[l2])
+        a_minus, b_minus = ev(perp(sets[l1])), ev(perp(sets[l2]))
+        a_minus_frobenius = [[mul[c][c] for c in v] for v in a_minus]
+        checks = symplectic(two_level(a_minus_frobenius, b_minus, b))
+        constituent = symplectic(two_level(a, b_minus, b))
+        # The check code is the trace-Hermitian dual of the constituent:
+        # it commutes with it and the two dimensions add up to 2n.
+        x, z = checks[:, :64].astype(np.int64), checks[:, 64:].astype(np.int64)
+        cx, cz = constituent[:, :64].astype(np.int64), constituent[:, 64:].astype(np.int64)
+        assert not ((x @ cz.T + z @ cx.T) % 2).any()
+        assert rank(checks) == 64 - k and rank(constituent) == 64 + k
+
+        h_x, h_z = _two_level_h2(l1, l2)()
+        assert (h_x == h_z).all() and (h_x.sum(axis=1) % 4 == 0).all()
+        code = CSSCode(h_x, h_z)
+        assert (code.n, code.k) == (64, k)
+        # Same stabilizer group as the F_4 route.
+        zero = np.zeros_like(h_x)
+        css = np.vstack([np.hstack([h_x, zero]), np.hstack([zero, h_z])])
+        assert rank(css) == 64 - k == rank(np.vstack([css, checks]))
+
+    for name, (l1, l2) in {"tl64k4-2612.19804": (5, 5), "tl64k12-2612.19804": (7, 5)}.items():
+        built = REGISTRY[name].build()
+        assert (built[0] == _two_level_h2(l1, l2)()[0]).all() and (built[1] == built[0]).all()
