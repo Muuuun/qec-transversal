@@ -551,6 +551,16 @@ REGISTRY: dict[str, NamedCode] = {
         # Its Sec. 3.3 abelian instance on the D_3-generated C_12 x C_6 shifts
         # (x = Q, y = P): weight-12 logical witnesses only, so d is an upper bound.
         NamedCode("bb144k16-2609.36213", "bivariate-bicycle", _bb(12, 6, [(0, 4), (2, 0), (3, 0), (1, 1)], [(0, 2), (0, 3), (1, 0), (5, 5)]), 144, 16, 12, d_is_upper_bound=True, source="arXiv:2609.36213 Eq. (14)"),
+        # In-place-escape targets, arXiv:2612.29389 Table 1: abelian two-block
+        # group-algebra codes over C_m x C_M whose 2M logical pairs are the
+        # whole-fibre X and Z operators of M patches of an [[m,1]] root code
+        # per block (17-qubit colour code or 23-qubit Golay code).  The table
+        # lists the seed supports as indices m j + i for x^i y^j, which is the
+        # element order of semidirect_cyclic_table([M, m]).  Distances as
+        # published.
+        NamedCode("tbga170-2612.29389", "two-block-group-algebra", lambda: two_block_group_algebra(semidirect_cyclic_table([5, 17]), [0, 5, 17, 18, 37, 50], [1, 16, 25, 30]), 170, 10, 17, source="arXiv:2612.29389 Table 1"),
+        NamedCode("tbga92-2612.29389", "two-block-group-algebra", lambda: two_block_group_algebra(semidirect_cyclic_table([2, 23]), [0, 1], [0, 3, 28, 31, 33, 40]), 92, 4, 13, source="arXiv:2612.29389 Table 1"),
+        NamedCode("tbga230-2612.29389", "two-block-group-algebra", lambda: two_block_group_algebra(semidirect_cyclic_table([5, 23]), [0, 1], [0, 10, 30, 38, 48, 61, 72, 78]), 230, 10, 23, source="arXiv:2612.29389 Table 1"),
         # Lifted quantum Tanner codes, Mian et al. arXiv:2608.12509.  Only the
         # instances whose two local codes are among the three the paper prints
         # in full are rebuildable; the [8,4,4] and [7,4,3] rows are named by

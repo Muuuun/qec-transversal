@@ -56124,6 +56124,886 @@
    "id": "quant-ph/0608182",
    "date": "2026-12-17",
    "verdict": "skipped: replacement; off-topic (Quantum phase gate and controlled entanglement with polar molecules); no stabilizer code"
+  },
+  {
+   "id": "2307.02565",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Nonclassicality in correlations without causal order); no stabilizer code"
+  },
+  {
+   "id": "2312.14141",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Quantum Algorithms for the Pathwise Lasso); no stabilizer code"
+  },
+  {
+   "id": "2403.03237",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Local Quantum Search Algorithm for Random k-SAT with Ω(n^1+ε) Clauses); no stabilizer code"
+  },
+  {
+   "id": "2501.08036",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; collaborative BP decoding with check-node removal on generalized hypergraph product and bivariate bicycle codes; decoder, no new code"
+  },
+  {
+   "id": "2502.15742",
+   "date": "2026-12-18",
+   "verdict": "skipped: listing-only (Fri 18 Dec /new, cross-list outside the API window); off-topic (Currency Arbitrage Optimization using Quantum Annealing, QAOA and Constraint Mapping); no stabilizer code"
+  },
+  {
+   "id": "2503.13671",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Non-Bloch Edge Dynamics of Non-Hermitian Systems); no stabilizer code"
+  },
+  {
+   "id": "2507.08379",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (The Boundary of Quantum Advantage in Machine Learning: A Learning-Theoretic Review); no stabilizer code"
+  },
+  {
+   "id": "2509.09669",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Strong-to-Weak Symmetry Breaking Phases in Steady States of Quantum Operations); no stabilizer code"
+  },
+  {
+   "id": "2511.09639",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Nonequilibrium probes of quantum geometry in gapless systems); no stabilizer code"
+  },
+  {
+   "id": "2511.10505",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Entanglement Structure of Nonlocal Field Theories); no stabilizer code"
+  },
+  {
+   "id": "2511.17960",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (HHL algorithm with qutrits; logical gate counts only); no stabilizer code"
+  },
+  {
+   "id": "2511.21866",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (mutual information in monitored random Clifford circuits with forgetful measurements); no stabilizer code"
+  },
+  {
+   "id": "2512.10483",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (On Simplest Kochen-Specker Sets); no stabilizer code"
+  },
+  {
+   "id": "2601.01122",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Non-Markovian and Thermodynamic Signatures in the Classicality Assessment via Kolmogorov Consistency Condition); no stabilizer code"
+  },
+  {
+   "id": "2602.10831",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Uhlmann connection and mixed-state topology in specific two-, three-, and four-dimensional non-Hermitian models); no stabilizer code"
+  },
+  {
+   "id": "2603.10948",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Programmable Reduced-Density-Matrix Quantum Monte Carlo Framework); no stabilizer code"
+  },
+  {
+   "id": "2603.11079",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Fixed Point Engineering of Quantum Batteries); no stabilizer code"
+  },
+  {
+   "id": "2603.28664",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Invariant measures of randomized quantum trajectories); no stabilizer code"
+  },
+  {
+   "id": "2604.25971",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Lie-theoretic criteria with maximal torus certificates for quantum-gate universality); no stabilizer code"
+  },
+  {
+   "id": "2604.27135",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Parametrized Variational Quantum Tomography); no stabilizer code"
+  },
+  {
+   "id": "2605.03180",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; Arqade automated predecoder generation for qLDPC codes across eight known code families; decoder architecture, no new code"
+  },
+  {
+   "id": "2606.07275",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Quantum critical properties of non-Hermitian XY models with magnetic field); no stabilizer code"
+  },
+  {
+   "id": "2606.19339",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Quantum solitons and their quantum walks in transmon arrays); no stabilizer code"
+  },
+  {
+   "id": "2606.31529",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Nonlinear Schrödinger equations: Symmetries, superposition and classicality from a Bohm-Madelung hydrodynamic perspective); no stabilizer code"
+  },
+  {
+   "id": "2607.03250",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Generating one-way computations with flow: flow-preserving rewriting that ignores the interpretation); no stabilizer code"
+  },
+  {
+   "id": "2607.05501",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; pipe-diagram lattice-surgery compilation for the triangular 6.6.6 color code; known code, no new code"
+  },
+  {
+   "id": "2607.12044",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Dissipative phase transitions and chaos in two-photon driven quantum optomechanics); no stabilizer code"
+  },
+  {
+   "id": "2607.12591",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Quantum tests via inequalities for joint statistics); no stabilizer code"
+  },
+  {
+   "id": "2607.16515",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Stroboscopic stability of a Floquet chiral spin liquid beyond the folding frequency); no stabilizer code"
+  },
+  {
+   "id": "2607.17081",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (quchip: Differentiable Modeling of Quantum Chips); no stabilizer code"
+  },
+  {
+   "id": "2607.22429",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; DASH damage-aware shuttling schedules for surface codes on defective spin-qubit arrays; known surface code, no new code"
+  },
+  {
+   "id": "2608.04539",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (optimal damped-mode embeddings for 1/|omega| spectra in Lindblad networks); no stabilizer code"
+  },
+  {
+   "id": "2608.04973",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Quantum Bayes Correlated Equilibrium and the Comparison of Quantum Information Structures in Games); no stabilizer code"
+  },
+  {
+   "id": "2608.19761",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Krylov tomography and finite-uncertainty certification of exceptional-point dynamics); no stabilizer code"
+  },
+  {
+   "id": "2608.20737",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (Restoring heat flow in strongly coupled non-equilibrium devices); no stabilizer code"
+  },
+  {
+   "id": "2609.09227",
+   "date": "2026-12-18",
+   "verdict": "skipped: replacement; off-topic (GKP-state-enhanced optical interferometry, metrology); no stabilizer code"
+  },
+  {
+   "id": "2612.04533",
+   "date": "2026-12-18",
+   "verdict": "skipped: listing-only (Fri 18 Dec /new, cross-list outside the API window); off-topic (Exact Weyl-Heisenberg SICs from ghost-guided algebraic reconstruction); no stabilizer code"
+  },
+  {
+   "id": "2612.27233",
+   "date": "2026-12-18",
+   "verdict": "skipped: low-noise quantum capacity of the depolarizing channel; converses showing stabilizer and CSS code states never beat hashing below explicit noise thresholds; capacity theory, no new code"
+  },
+  {
+   "id": "2612.27300",
+   "date": "2026-12-18",
+   "verdict": "skipped: EquaCert Agda framework verifying completeness results for Clifford, Clifford+T and related circuit equational theories; formal verification, no code"
+  },
+  {
+   "id": "2612.27305",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Too Many Perspectives, Not World Enough: A Metaphysical Appraisal of Relational Quantum Mechanics); no stabilizer code"
+  },
+  {
+   "id": "2612.27312",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Phase dependent optical response of hybrid cavity magnonical system); no stabilizer code"
+  },
+  {
+   "id": "2612.27314",
+   "date": "2026-12-18",
+   "verdict": "skipped: Scott-type bounds for approximate k-uniform states; bounds on highly entangled states, no explicit code"
+  },
+  {
+   "id": "2612.27326",
+   "date": "2026-12-18",
+   "verdict": "skipped: noisy circuits without mid-circuit fresh qubits simulate QNC^0_f (factoring) via a lower-depth fault-tolerant logical-qubit preparation; complexity/fault-tolerance theory, no explicit code"
+  },
+  {
+   "id": "2612.27338",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (A unified algebraic framework for quantum reference frames); no stabilizer code"
+  },
+  {
+   "id": "2612.27351",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (An Optical Clock Without White Frequency Noise); no stabilizer code"
+  },
+  {
+   "id": "2612.27356",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Smoothing the Page Curve of Reflected Entropy); no stabilizer code"
+  },
+  {
+   "id": "2612.27361",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Spatial EPR steering in spontaneous parametric down-conversion beyond the double-Gaussian approximation); no stabilizer code"
+  },
+  {
+   "id": "2612.27374",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Optimal multifunction estimation in quantum sensor networks); no stabilizer code"
+  },
+  {
+   "id": "2612.27376",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Reflected Entropy in Random Tensor Networks IV: The Final Summit); no stabilizer code"
+  },
+  {
+   "id": "2612.27382",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (absence of fermionic strong-to-weak symmetry breaking under finite dephasing); no stabilizer code"
+  },
+  {
+   "id": "2612.27389",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Open collective light-matter and phonon interactions on hybrid CV-DV quantum simulator); no stabilizer code"
+  },
+  {
+   "id": "2612.27392",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Strong Andreev spin-photon coupling in planar germanium); no stabilizer code"
+  },
+  {
+   "id": "2612.27437",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (quantum reference frames relative to a single particle); no stabilizer code"
+  },
+  {
+   "id": "2612.27455",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Graybox-Based Model Identification and Control of a Two-Qubit System); no stabilizer code"
+  },
+  {
+   "id": "2612.27473",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Near-optimality and exact optimality of thermal encoding over bosonic thermal-loss channels); no stabilizer code"
+  },
+  {
+   "id": "2612.27477",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (quantum finite-element analysis of elasticity with fault-tolerant T-count estimates); no stabilizer code"
+  },
+  {
+   "id": "2612.27506",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Rapid Characterization of Junction Defect Density in Superconducting Qubits); no stabilizer code"
+  },
+  {
+   "id": "2612.27522",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Optomechanical reconstruction of phase-space commutation algebras); no stabilizer code"
+  },
+  {
+   "id": "2612.27536",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Application of gate-based quantum computing for site energy dispatch optimization); no stabilizer code"
+  },
+  {
+   "id": "2612.27588",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Hilbert space fragmentation from compatibility of local eigenstates); no stabilizer code"
+  },
+  {
+   "id": "2612.27660",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Common Access in Quantum Gray-Wyner Coding); no stabilizer code"
+  },
+  {
+   "id": "2612.27773",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Quantum Microwave Communication: A Survey); no stabilizer code"
+  },
+  {
+   "id": "2612.27778",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (A Multi-GPU Study of 2D Operator Dynamics: Timing, Autocorrelation, and Pauli Weight); no stabilizer code"
+  },
+  {
+   "id": "2612.27779",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Interactive Quantum Machine Learning with Recurrence-Regulated Entanglement); no stabilizer code"
+  },
+  {
+   "id": "2612.27781",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Polarization-Resolved Photophysics of Single Silicon Vacancies in 4H-SiC: Photoexcitation Dynamics and All-Optical Thermometry); no stabilizer code"
+  },
+  {
+   "id": "2612.27800",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (SOuPE: a Stevens Operator Utility Package for Everyone); no stabilizer code"
+  },
+  {
+   "id": "2612.27833",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Spectral mechanisms of charging in a two-giant-atom waveguide quantum battery); no stabilizer code"
+  },
+  {
+   "id": "2612.27851",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Quantum chaos in two-dimensional constrained systems with subsystem symmetries); no stabilizer code"
+  },
+  {
+   "id": "2612.27862",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Sharp spectral-moment thresholds for generating NPT entanglement in qutrit-qudit systems); no stabilizer code"
+  },
+  {
+   "id": "2612.27864",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Variational error-generator optimization of quantum simulation circuits); no stabilizer code"
+  },
+  {
+   "id": "2612.27899",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (An Efficient End-to-End Quantum Algorithm for the Steady Stokes Equations); no stabilizer code"
+  },
+  {
+   "id": "2612.27915",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Methods in Theoretical Quantum Optics); no stabilizer code"
+  },
+  {
+   "id": "2612.27917",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Complete Proof of the Peres Conjecture for Contextuality); no stabilizer code"
+  },
+  {
+   "id": "2612.27921",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Chiral three-state Potts topological order in a honeycomb qutrit model); no stabilizer code"
+  },
+  {
+   "id": "2612.27933",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (All-optical generation and entanglement swapping of bosonic qutrits with Schrödinger-cat states); no stabilizer code"
+  },
+  {
+   "id": "2612.27936",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Hamiltonian-Native Joint-Embedding Predictive Architectures); no stabilizer code"
+  },
+  {
+   "id": "2612.27982",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Laser-threshold magnetic readout with metastable spin pairs); no stabilizer code"
+  },
+  {
+   "id": "2612.28012",
+   "date": "2026-12-18",
+   "verdict": "skipped: branching-tree ('many-worlds') noise model and threshold theorem for adaptive circuits, applied to homological measurements and magic-state injection in qLDPC/surface codes; theory, no new code"
+  },
+  {
+   "id": "2612.28052",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Device-independent PAC learning of quantum states); no stabilizer code"
+  },
+  {
+   "id": "2612.28059",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Capibara.jl: A user-friendly Julia package for two-qubit steering and Bell nonlocality); no stabilizer code"
+  },
+  {
+   "id": "2612.28118",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Emergence of geometric phases in sequential weak measurements); no stabilizer code"
+  },
+  {
+   "id": "2612.28146",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Quadratic Approximate Degradability Is Universal Near the Identity); no stabilizer code"
+  },
+  {
+   "id": "2612.28173",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Estimating the real part of thin-film Kerr susceptibility from cavity photon correlations); no stabilizer code"
+  },
+  {
+   "id": "2612.28187",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (A Common Probability Completion for Quantum Correlations, Steering, and Multipartite States); no stabilizer code"
+  },
+  {
+   "id": "2612.28191",
+   "date": "2026-12-18",
+   "verdict": "skipped: Diting deterministic correlated-matching decoder for surface codes, benchmarked on Zuchongzhi 3.2 and Willow data; decoder, no new code"
+  },
+  {
+   "id": "2612.28203",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Selective probabilistic perfect state transfer and realization of state-restoring operator); no stabilizer code"
+  },
+  {
+   "id": "2612.28205",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (An Exactly Solvable Oscillator Realization of E91: Bell-Correlation Degradation under a von Neumann Eavesdropping Attack); no stabilizer code"
+  },
+  {
+   "id": "2612.28246",
+   "date": "2026-12-18",
+   "verdict": "skipped: Comp-BP ensemble belief-propagation decoder benchmarked on surface, color, gross and two-gross codes; decoder, no new code"
+  },
+  {
+   "id": "2612.28247",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (SU(3) Concurrence for Two-Qutrit System); no stabilizer code"
+  },
+  {
+   "id": "2612.28270",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Krylov-based Quantum Sampling for Combinatorial Optimization); no stabilizer code"
+  },
+  {
+   "id": "2612.28325",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (On Noise Robustness in Quantum Computational Sensing); no stabilizer code"
+  },
+  {
+   "id": "2612.28337",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (MLIRQ: An Extensible Compiler Infrastructure for Quantum Computing); no stabilizer code"
+  },
+  {
+   "id": "2612.28380",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Unstructured Random Circuits Form Unitary Designs Quickly); no stabilizer code"
+  },
+  {
+   "id": "2612.28408",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Quantum Undercurrents: Hidden Schmidt Circulation in Stationary States); no stabilizer code"
+  },
+  {
+   "id": "2612.28418",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Quantum jumps, excitation capacity, and the order of interference photon blockade); no stabilizer code"
+  },
+  {
+   "id": "2612.28426",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Two-dimensional spatial discrimination of two configurations of pairs of weak incoherent sources); no stabilizer code"
+  },
+  {
+   "id": "2612.28487",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (discontinuities of quantum statistical complexity of stochastic processes); no stabilizer code"
+  },
+  {
+   "id": "2612.28493",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Quantum process tomography of e^+e^-toτ^+τ^- with polarized beams); no stabilizer code"
+  },
+  {
+   "id": "2612.28529",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Classical capacity of low-noise quantum channels); no stabilizer code"
+  },
+  {
+   "id": "2612.28549",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Minimizing the sampling budget for cavity-assisted nondestructive atom-number readout using Bayesian inference and unsupervised clustering); no stabilizer code"
+  },
+  {
+   "id": "2612.28570",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Revealing Entanglement Across Multiqubit Bipartitions with Two-Qubit Measurements); no stabilizer code"
+  },
+  {
+   "id": "2612.28586",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (A linewidth sum rule reveals hidden noise correlations in molecular aggregates); no stabilizer code"
+  },
+  {
+   "id": "2612.28592",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Updated Results of 3+1D Hamiltonian Lattice Gauge Theories with a θ-Term); no stabilizer code"
+  },
+  {
+   "id": "2612.28631",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Optical potential shaping and photon recoil suppression through coherent scattering); no stabilizer code"
+  },
+  {
+   "id": "2612.28634",
+   "date": "2026-12-18",
+   "verdict": "skipped: logical-level resource reductions for Shor factoring of RSA-2048 (fewer logical qubits and shots); algorithm resource estimate, no code"
+  },
+  {
+   "id": "2612.28659",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Intrinsic Error Suppression of Two-Qubit Gates between Mobile Spins); no stabilizer code"
+  },
+  {
+   "id": "2612.28672",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Simulating (3+1)D SU(2) Hamiltonian lattice gauge theory with a topological θ-term); no stabilizer code"
+  },
+  {
+   "id": "2612.28682",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Radial peak splitting and measurement asymmetry of Gaussian quantum discord in a model of the Schwarzschild quantum atmosphere); no stabilizer code"
+  },
+  {
+   "id": "2612.28688",
+   "date": "2026-12-18",
+   "verdict": "skipped: listing-only (Fri 18 Dec /new, cross-list outside the API window); off-topic (Breaking Thermodynamic Bounds by a Blind Demon); no stabilizer code"
+  },
+  {
+   "id": "2612.28702",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (On C^*-extreme points and maximal dilations of unital strongly entanglement-breaking maps); no stabilizer code"
+  },
+  {
+   "id": "2612.28710",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Parametric control of steady-state quantum correlations in a non-Hermitian cavity dimer); no stabilizer code"
+  },
+  {
+   "id": "2612.28715",
+   "date": "2026-12-18",
+   "verdict": "skipped: ultsim stabilizer-circuit simulator built on canonical ZX rewriting; software, no code"
+  },
+  {
+   "id": "2612.28721",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (From disorder endured to disorder harnessed: the transmission matrix for imaging, quantum optics and computing in complex media); no stabilizer code"
+  },
+  {
+   "id": "2612.28728",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Efficient Symbolic Execution of Dynamic and Static Quantum Circuits in the Phase Domain); no stabilizer code"
+  },
+  {
+   "id": "2612.28761",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Exact Reversibility of Bipartite Mixed-State Entanglement in Arbitrary Dimensions: Generic Classification and Sharp Thresholds); no stabilizer code"
+  },
+  {
+   "id": "2612.28782",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (perfect quantum state transfer from a Krylov-space perspective); no stabilizer code"
+  },
+  {
+   "id": "2612.28800",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Moment nullity and isomoment states in continuous-variable quantum systems); no stabilizer code"
+  },
+  {
+   "id": "2612.28810",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Polarization-controlled transverse electron scattering in optical near fields); no stabilizer code"
+  },
+  {
+   "id": "2612.28823",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Time scaling and delay estimation with Hong-Ou-Mandel interferometry using photon pairs and classical light); no stabilizer code"
+  },
+  {
+   "id": "2612.28837",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (statistical mechanics of magic and non-Gaussianity in doped Clifford matchgate circuits); no stabilizer code"
+  },
+  {
+   "id": "2612.28854",
+   "date": "2026-12-18",
+   "verdict": "skipped: lecture notes on physical principles of quantum information (channels, monitored dynamics, stabilizer methods, tensor networks); textbook, no new code"
+  },
+  {
+   "id": "2612.28871",
+   "date": "2026-12-18",
+   "verdict": "skipped: finite-squeezing analysis of the all-Gaussian magic-state circuit for the GKP code; bosonic code, no stabilizer code construction"
+  },
+  {
+   "id": "2612.28873",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Density-enhanced entanglement protection in the strongly anharmonic continuously monitored Bose-Hubbard model); no stabilizer code"
+  },
+  {
+   "id": "2612.28926",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Quantum strong Mpemba effect across Liouvillian exceptional points in the anisotropic Rabi model with two-photon relaxation); no stabilizer code"
+  },
+  {
+   "id": "2612.28959",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Charge-Conserving Full Eigenstate Thermalization Hypothesis); no stabilizer code"
+  },
+  {
+   "id": "2612.28990",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (The Sharp Quantum Young Inequality for Bosonic Convolution); no stabilizer code"
+  },
+  {
+   "id": "2612.28991",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Metastable-state lifetimes in Jaynes-Cummings amplitude bistability); no stabilizer code"
+  },
+  {
+   "id": "2612.29018",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Ultracold atom accelerometer in the Raman double diffraction regime in microgravity); no stabilizer code"
+  },
+  {
+   "id": "2612.29040",
+   "date": "2026-12-18",
+   "verdict": "skipped: known CSS honeycomb and CSS hyperbolic Floquet codes simulated on a spin-photon architecture (loss, distinguishability, decoherence thresholds, adaptive repetition); Floquet codes, known constructions, no new stabilizer code"
+  },
+  {
+   "id": "2612.29044",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (T center as an optical interface for gate-defined quantum dot spins in silicon); no stabilizer code"
+  },
+  {
+   "id": "2612.29058",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Coherent-core simulation of interacting fermionic dynamics); no stabilizer code"
+  },
+  {
+   "id": "2612.29061",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (The Demon in the Doorway: Quantum Nonergodicity of Connected Stadia); no stabilizer code"
+  },
+  {
+   "id": "2612.29066",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (non-Gaussian states from a quantum switch of Gaussian unitaries; 'stabilizer' of a Gaussian state only); no stabilizer code"
+  },
+  {
+   "id": "2612.29085",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (ProcessTensors.jl: An ITensor-native framework for non-Markovian open quantum dynamics); no stabilizer code"
+  },
+  {
+   "id": "2612.29098",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (gauge freedom in ring-polymer molecular dynamics spectra); no stabilizer code"
+  },
+  {
+   "id": "2612.29116",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (time-frequency multiplexed continuous-variable cluster states, experiment); no stabilizer code"
+  },
+  {
+   "id": "2612.29157",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Topological tomography of entanglement wedges from complexity); no stabilizer code"
+  },
+  {
+   "id": "2612.29163",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Quantum Interior Point Methods for Second-Order Cone Optimization Problems); no stabilizer code"
+  },
+  {
+   "id": "2612.29166",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Quantum Thermal States Are Globally Markov at Any Temperature); no stabilizer code"
+  },
+  {
+   "id": "2612.29178",
+   "date": "2026-12-18",
+   "verdict": "skipped: listing-only (Fri 18 Dec /new, cross-list outside the API window); off-topic (Electron localization on open and capped conical frusta in an axial magnetic field); no stabilizer code"
+  },
+  {
+   "id": "2612.29192",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Event-chain Monte Carlo for path-integral quantum mechanics); no stabilizer code"
+  },
+  {
+   "id": "2612.29199",
+   "date": "2026-12-18",
+   "verdict": "skipped: non-CSS candidate, Step 2b done, review-log only. 'Symplectic Group-Algebra Quantum LDPC Codes Beyond the CSS Barrier' lifts J x L base matrices (H_X | H_Z) over F_2[G] into mixed-Pauli check matrices (Def. 2, commutation criterion Prop. 1). Its 151 exact-distance codes (Tables 1, 8, 9: [[72,12,8]], [[236,61,22]], [[294,148,12]], ...) are listed by parameters and group; their matrices sit in a GitHub repository (yuxinyang2000/sga-qldpc-codes) and almost all have n > 64. The two codes printed in full were rebuilt (rows h a, left translates): Example 1, the 2x3 lift over Z_4 of Eq. (9), gives [[12,4]] with eight weight-5 checks, n and k exact, d = 3 confirmed by brute force; Example 2, the 2x3 lift over S_3 of Eq. (10), gives [[18,6]] with twelve weight-6 checks, n and k exact (the right-translate convention does not commute). analyze_local_clifford on both: enumeration route, algebra dimension 1, certified strict group order 1 (trivial); stabilizer witnesses PASS (tools/check_stabilizer_witness.py); strict_cross_check consistent = True (monomial orders 4 and 6, strict order 1). n > 10, so no frame sweep. Strict group trivial, nothing notable: no zoo change"
+  },
+  {
+   "id": "2612.29201",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Andreev Hole Spin Qubit); no stabilizer code"
+  },
+  {
+   "id": "2612.29228",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Out-of-equilibrium entanglement Hamiltonian for free fermions with self-similar dynamics); no stabilizer code"
+  },
+  {
+   "id": "2612.29232",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Pump-probing of the self-tuning nonlinear bound states in the continuum); no stabilizer code"
+  },
+  {
+   "id": "2612.29234",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (The Page curve in a random pure Gaussian model); no stabilizer code"
+  },
+  {
+   "id": "2612.29236",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (classical capacity of quantum channels, optimal ensembles and regularization); no stabilizer code"
+  },
+  {
+   "id": "2612.29264",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (quantum Gaussian-filtered search for molecular ground-state energies; fault-tolerant resource context only); no stabilizer code"
+  },
+  {
+   "id": "2612.29274",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (The cost of independence in quantum state preparation and channel simulation); no stabilizer code"
+  },
+  {
+   "id": "2612.29297",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (The Quantum Limit for Learning a Fourier Component of Random Displacements); no stabilizer code"
+  },
+  {
+   "id": "2612.29299",
+   "date": "2026-12-18",
+   "verdict": "skipped: fault-tolerance theorem tolerating a constant fraction of adversarial faults per time step with space overhead (1+eps); asymptotic theory, no explicit finite code"
+  },
+  {
+   "id": "2612.29315",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Structure constants in conformal field theories from entanglement bootstrap); no stabilizer code"
+  },
+  {
+   "id": "2612.29316",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Optimal learning of quantum spin chains at any temperature); no stabilizer code"
+  },
+  {
+   "id": "2612.29320",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Shift-Invert Matrix-Product-State Branch Analysis for Superconducting Quantum Processors); no stabilizer code"
+  },
+  {
+   "id": "2612.29324",
+   "date": "2026-12-18",
+   "verdict": "skipped: classification of local-complementation orbits of distance-hereditary graphs and the entanglement classes of their graph states; graph states, no code with logical qubits"
+  },
+  {
+   "id": "2612.29331",
+   "date": "2026-12-18",
+   "verdict": "skipped: classification theorem: equivariant CSS/stabiliser codes with Poincare duality (incl. hyperbolic space, prime qudits) are equivalent to copies of homological codes up to constant-depth Clifford circuits; theory, no new explicit code"
+  },
+  {
+   "id": "2612.29332",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Exact Rank-One Inversion for Nonequilibrium Steady States of Source-Driven Open Quantum Networks); no stabilizer code"
+  },
+  {
+   "id": "2612.29339",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Wigner's friend doesn't know quantum mechanics); no stabilizer code"
+  },
+  {
+   "id": "2612.29350",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Certified mirror randomized benchmarking without assuming exponential decay); no stabilizer code"
+  },
+  {
+   "id": "2612.29357",
+   "date": "2026-12-18",
+   "verdict": "skipped: read past the abstract; 'Automorphism Finding and Logical Clifford Analysis for Quantum and Classical Codes' gives algorithms (Brouwer-Zimmermann weight classes, information-set heuristics, stabiliser chains for logical group order and membership, fold-transversal gates from involutive automorphisms) in the AutKit package, benchmarked on existing codes from codetables.de and known qLDPC codes; methods and software, no new explicit code"
+  },
+  {
+   "id": "2612.29365",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Toward scalable quantum-classical auxiliary-field quantum Monte Carlo: The role of trial state quality); no stabilizer code"
+  },
+  {
+   "id": "2612.29370",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (False vacuum decay near a tricritical point on quantum hardware); no stabilizer code"
+  },
+  {
+   "id": "2612.29371",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (thermodynamic value of prediction with quantum memory); no stabilizer code"
+  },
+  {
+   "id": "2612.29381",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (3+1d SU(3) Yang-Mills with a theta term using neural-network quantum states); no stabilizer code"
+  },
+  {
+   "id": "2612.29388",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Efficient Quantum Spherical Harmonic Transform); no stabilizer code"
+  },
+  {
+   "id": "2612.29389",
+   "date": "2026-12-18",
+   "verdict": "added tbga170-2612.29389, tbga92-2612.29389, tbga230-2612.29389: one of the two candidates of the Fri 18 Dec batch: /new (108 new + 33 cross + 77 replacements), the recent Fri 18 Dec section (141 entries), API window back to 12-15; 176 unlogged entries in all. 'High-fidelity in-place preparation of logical states in qLDPC codes for universal computation' builds two-block group-algebra (2BGA) targets over G = C_m x| Q whose logical basis is the whole-patch X and Z of the M = |Q| cosets of C_m per block, so that k = 2M patches of an [[m,1]] root code (Steane, 17- and 19-qubit colour codes, Golay) can be merged into one block by measuring the target checks on the same data qubits. Table 1 prints the seed supports of eight targets (index m j + i for x^i t_j; End Matter C fixes the conventions) and Fig. 3 gives a ninth, a = 1+x, b = 1+x+(1+x^3)y+(x+x^-1)y^2 over C_7 x| C_3. All nine rebuild with H_X H_Z^T = 0, n and k exact and the stated uniform check weight, both in the paper's row convention (rows a g and g b) and with the existing two_block_group_algebra constructor: [[42,6,7]] (C_7 x C_3, and the non-abelian C_7 x| C_3), [[136,8,12]] (C_17 x| C_4), [[170,10,17]], [[190,10,19]], [[228,12,19]] (C_19 x S_3), [[92,4,13]], [[184,8,19]], [[230,10,23]]. Registered three abelian ones (3-per-day cap) with no new constructor, family two-block-group-algebra, new gate-free group 'In-place escape targets': [[170,10,17]] over C_17 x C_5 and [[92,4,13]] over C_23 x C_2 (the two the abstract leads with) and [[230,10,23]] over C_23 x C_5. All three: certified strict group order 1 (rank M_Z = rank M_X = n, dim A_Z = dim A_X = 0), no level-3 gate, strict witnesses PASS; one certified ZX-duality each, fold-generated subgroup of order 6. Distances copied as published (the paper states them as the target distances and gives no method beyond the whole-patch bound d <= m, which 170 and 230 attain). Scratch census of the abelian [[42,6,7]] also gave order 1 (not registered: cap). The other five rebuilt targets are left for later runs; the parity-check matrices are also on Zenodo (10.5281/zenodo.25338862), not needed"
+  },
+  {
+   "id": "2612.29407",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Broad Hierarchy of Relaxation Times at the Edge of Ergodicity Breaking in the Imbrie Model); no stabilizer code"
+  },
+  {
+   "id": "2612.29409",
+   "date": "2026-12-18",
+   "verdict": "skipped: query complexity of implementing Petz recovery / transpose-channel decoding for unknown noise; channel theory, no code"
+  },
+  {
+   "id": "2612.29412",
+   "date": "2026-12-18",
+   "verdict": "skipped: variational (KL-optimal) reweighting framework for correlated decoding, tested on the gross code, surface and colour codes; decoder, no new code"
+  },
+  {
+   "id": "2612.29417",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Continuous non-invertible symmetries in the Potts model); no stabilizer code"
+  },
+  {
+   "id": "2612.29419",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Squeezing and upconversion with adiabatic guiding-center control); no stabilizer code"
+  },
+  {
+   "id": "2612.29425",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Mixed electric-magnetic basis for Hamiltonian SU(3) simulations); no stabilizer code"
+  },
+  {
+   "id": "2612.29426",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Quantum phase-space lithography); no stabilizer code"
+  },
+  {
+   "id": "2612.29433",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Imaging spin-glass formation one flip at a time); no stabilizer code"
+  },
+  {
+   "id": "2612.29436",
+   "date": "2026-12-18",
+   "verdict": "skipped: off-topic (Neither Hermitian nor Markovian: memory and exceptional points in exact post-selected quantum dynamics); no stabilizer code"
+  },
+  {
+   "id": "2612.29440",
+   "date": "2026-12-18",
+   "verdict": "skipped: lattice surgery on Hopf-algebra quantum-double surface codes realizes Hopf-Frobenius, comodule and quasi-Hopf structures; non-Pauli topological models, no stabilizer code"
   }
  ]
 }
