@@ -670,6 +670,16 @@ REGISTRY: dict[str, NamedCode] = {
         # rows carry no "<=", i.e. exact by matching bounds (App. C).
         NamedCode("mm96-2601.18879", "multivariate-multicycle", lambda: quadcycle((2, 2, 2, 2), [(1, 0, 1, 0), (1, 0, 0, 1), (1, 0, 0, 0), (0, 0, 0, 0)], [(1, 1, 0, 1), (1, 0, 1, 0), (1, 0, 0, 1), (1, 0, 0, 0)], [(1, 1, 1, 1), (1, 0, 0, 0), (0, 1, 1, 1), (0, 0, 1, 0)], [(1, 1, 1, 1), (1, 0, 0, 0), (0, 0, 1, 1), (0, 0, 0, 0)]), 96, 12, 8, source="arXiv:2601.18879 Table 5"),
         NamedCode("mm144-2601.18879", "multivariate-multicycle", lambda: quadcycle((3, 2, 2, 2), [(2, 1, 1, 0), (1, 0, 0, 0), (0, 1, 1, 1)], [(2, 1, 0, 0), (1, 1, 1, 0), (0, 0, 0, 1)], [(2, 1, 0, 1), (1, 1, 0, 0), (0, 1, 1, 1)], [(2, 0, 1, 1), (1, 1, 1, 0), (0, 1, 1, 1)]), 144, 12, 12, source="arXiv:2601.18879 Table 3"),
+        # Univariate quadracycle (UQ) codes of arXiv:2612.37575: the same
+        # middle-degree four-factor complex over the cyclic group algebra
+        # F_2[x]/(x^l - 1), l = n/6, with Frobenius-type factors
+        # (A, A^r, A^(r^2), A^(r^3)).  Two of the abstract's three high-rate
+        # instances (weight 12) and the weight-9 [[210,18,15]]; polynomials
+        # from the defining-polynomial table of App. C, all distances exact
+        # as the paper states them.
+        NamedCode("uq210k24-2612.37575", "univariate-quadracycle", lambda: quadcycle((35,), [(0,), (2,), (10,), (18,)], [(0,), (4,), (10,), (16,)], [(0,), (10,), (23,), (32,)], [(0,), (9,), (10,), (11,)]), 210, 24, 15, source="arXiv:2612.37575 App. C"),
+        NamedCode("uq306-2612.37575", "univariate-quadracycle", lambda: quadcycle((51,), [(0,), (1,), (7,), (44,)], [(0,), (4,), (23,), (28,)], [(0,), (10,), (16,), (41,)], [(0,), (11,), (13,), (40,)]), 306, 54, 18, source="arXiv:2612.37575 App. C"),
+        NamedCode("uq210k18-2612.37575", "univariate-quadracycle", lambda: quadcycle((35,), [(0,), (1,), (3,)], [(0,), (8,), (24,)], [(0,), (17,), (29,)], [(0,), (22,), (31,)]), 210, 18, 15, source="arXiv:2612.37575 App. C"),
         # Directional codes of arXiv:2507.19430 (Table S2): weight-(2a+b)
         # N^a E^b N^a stabilisers measured by CPSWAP (iSWAP-type) layers on the
         # nearest-neighbour square grid and wrapped around the twisted torus
